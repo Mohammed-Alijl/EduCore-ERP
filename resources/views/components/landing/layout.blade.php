@@ -18,7 +18,9 @@
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.bunny.net">
-    <link href="https://fonts.bunny.net/css?family=inter:300,400,500,600,700,800,900&display=swap" rel="stylesheet" />
+    <link
+        href="https://fonts.bunny.net/css?family=inter:300,400,500,600,700,800,900|noto-sans-arabic:400,500,600,700&display=swap"
+        rel="stylesheet" />
 
     <!-- Scripts -->
     @vite(['resources/css/landing.css', 'resources/js/app.js'])
@@ -31,10 +33,14 @@
         body {
             font-family: 'Inter', sans-serif;
         }
+
+        html[lang='ar'] body {
+            font-family: 'Noto Sans Arabic', 'Inter', sans-serif;
+        }
     </style>
 </head>
 
-<body class="antialiased bg-white text-gray-900 overflow-x-hidden">
+<body class="antialiased bg-school-50 text-school-900 overflow-x-hidden">
     <!-- Scroll Progress Bar -->
     <div x-data="scrollProgress" class="scroll-progress" :style="{ width: progress + '%' }"></div>
 
