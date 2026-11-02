@@ -74,6 +74,99 @@ return [
         'step_3_desc' => 'Turn daily work into individual results, attendance reports, invoices and receipts you can act on.',
         'step_3_chain' => 'Exam → Result · Invoice → Receipt',
     ],
+    'operations' => [
+        'label' => 'THE DETAILS OF DAILY SCHOOL LIFE',
+        'title' => 'The work that matters. The context to do it well.',
+
+        'module_1' => [
+            'kicker' => '01 / ACADEMICS',
+            'title' => "A structured year.\nA well-planned day.",
+            'description' => 'Give every class, teacher and student a clear place. Build your academic structure, then use it to plan teaching and capture attendance.',
+            'detail_1' => 'Academic years, grades, sections, classrooms, subjects and specializations.',
+            'detail_2' => 'Enrollment records, teacher assignments, timetables, periods and online classes.',
+            'detail_3' => 'Digital books and resources, daily attendance, printable and exportable reports.',
+            'preview' => [
+                'header' => 'Class timetable',
+                'section' => 'Grade 7 · Section A',
+                'view' => 'Week view',
+                'days' => [
+                    [
+                        'name' => 'Sunday',
+                        'periods' => [
+                            ['time' => '08:00 – 08:45', 'subject' => 'Mathematics', 'teacher' => 'S. Ali · Room 204'],
+                            ['time' => '08:50 – 09:35', 'subject' => 'Arabic', 'teacher' => 'A. Hassan · Room 204'],
+                            ['time' => '09:50 – 10:35', 'subject' => 'Science', 'teacher' => 'L. Omar · Room 204'],
+                        ],
+                    ],
+                    [
+                        'name' => 'Monday',
+                        'periods' => [
+                            ['time' => '08:00 – 08:45', 'subject' => 'Science', 'teacher' => 'L. Omar · Room 204'],
+                            ['time' => '08:50 – 09:35', 'subject' => 'Mathematics', 'teacher' => 'S. Ali · Room 204'],
+                            ['time' => '09:50 – 10:35', 'subject' => 'Arabic', 'teacher' => 'A. Hassan · Room 204'],
+                        ],
+                    ],
+                    [
+                        'name' => 'Tuesday',
+                        'periods' => [
+                            ['time' => '08:00 – 08:45', 'subject' => 'Arabic', 'teacher' => 'A. Hassan · Room 204'],
+                            ['time' => '08:50 – 09:35', 'subject' => 'Science', 'teacher' => 'L. Omar · Room 204'],
+                            ['time' => '09:50 – 10:35', 'subject' => 'Mathematics', 'teacher' => 'S. Ali · Room 204'],
+                        ],
+                    ],
+                ],
+                'resources' => 'Online class available · Science digital book attached',
+            ],
+        ],
+
+        'module_2' => [
+            'kicker' => '02 / ASSESSMENT',
+            'title' => "From setting an exam\nto understanding a result.",
+            'description' => 'Organize questions, build exams and follow online attempts. Keep each student’s outcome clear in an individual result report.',
+            'detail_1' => 'Exam builder and multiple-choice question banks.',
+            'detail_2' => 'Online exam attempts with automatic grading.',
+            'detail_3' => 'Per-student result reports for clear follow-through.',
+            'preview' => [
+                'header' => 'From question to result',
+                'assess_label' => 'Science assessment · Grade 7',
+                'assess_chip' => 'Multiple choice',
+                'breadcrumb' => 'Question bank / Biology / Sample question',
+                'question' => 'Which part of a plant absorbs water?',
+                'options' => [
+                    ['label' => 'Leaves', 'selected' => false],
+                    ['label' => 'Roots', 'selected' => true],
+                    ['label' => 'Flowers', 'selected' => false],
+                ],
+                'result_name' => 'Layan Ahmed · Result report',
+                'result_sub' => 'Attempt completed · Automatically graded',
+                'result_score' => '18 / 20',
+            ],
+        ],
+
+        'module_3' => [
+            'kicker' => '03 / FINANCE',
+            'title' => "Every fee accounted for.\nEvery payment in view.",
+            'description' => 'Follow a fee from the student’s account to an invoice and a recorded payment, without losing the context along the way.',
+            'detail_1' => 'Fee categories, per-student fees, invoices and discounts.',
+            'detail_2' => 'Student accounts, receipts and vouchers.',
+            'detail_3' => 'Configurable payment gateways and multi-currency support.',
+            'preview' => [
+                'header' => 'Student account',
+                'student_name' => 'Layan Ahmed',
+                'student_sub' => 'Grade 7 · A / Invoice INV-026',
+                'status' => 'Paid',
+                'lines' => [
+                    ['label' => 'Tuition fee', 'amount' => 'USD 450.00'],
+                    ['label' => 'Discount', 'amount' => '− USD 50.00'],
+                    ['label' => 'Invoice total', 'amount' => 'USD 400.00'],
+                    ['label' => 'Payment received', 'amount' => 'USD 400.00'],
+                ],
+                'balance_label' => 'Remaining balance',
+                'balance_amount' => 'USD 0.00',
+                'receipt' => 'Receipt RCT-026 · Ready to print',
+            ],
+        ],
+    ],
     'stats' => [
         'students_enrolled' => 'Students Enrolled',
         'expert_teachers' => 'Expert Teachers',
