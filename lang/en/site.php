@@ -201,13 +201,40 @@ return [
         'school_rating' => 'School Rating',
     ],
     'programs' => [
-        'title' => 'Our Programs',
-        'academic' => 'Academic',
-        'for_every_student' => 'for Every Student',
-        'description' => 'Discover our comprehensive range of programs designed to nurture every aspect of student development.',
-        'default_desc' => 'Comprehensive educational program designed to develop students\' academic excellence and personal growth.',
-        'no_grades' => 'No grades available at the moment.',
-        'view_all' => 'View All Programs',
+        'label' => 'THE RIGHT VIEW FOR EVERY ROLE',
+        'title' => 'One school. Four secure portals.',
+        'intro' => 'Give each person the information and tools they need, with access shaped by their role. Choose your portal to sign in.',
+
+        'role_1' => [
+            'icon' => 'dashboard',
+            'name' => 'Administration',
+            'subtitle' => 'The whole-school view',
+            'description' => 'Manage records, schedules, fees and employees. Keep daily operations in one place.',
+            'link' => 'Admin sign in →',
+        ],
+        'role_2' => [
+            'icon' => 'presentation',
+            'name' => 'Teachers & staff',
+            'subtitle' => 'Focus on the day ahead',
+            'description' => 'See your timetable, record class attendance and manage exams within your assigned permissions.',
+            'link' => 'Staff sign in →',
+        ],
+        'role_3' => [
+            'icon' => 'book-open',
+            'name' => 'Students',
+            'subtitle' => 'A clear path to learning',
+            'description' => 'Find your timetable and digital resources, take online exams and view your results.',
+            'link' => 'Student sign in →',
+        ],
+        'role_4' => [
+            'icon' => 'users',
+            'name' => 'Parents & guardians',
+            'subtitle' => 'Closer to school life',
+            'description' => 'Follow your child’s attendance, results and fees through your dedicated portal.',
+            'link' => 'Guardian sign in →',
+        ],
+
+        'footnote' => 'Access is through your school account. What each person can view or do depends on their assigned permissions.',
     ],
     'contact' => [
         'title' => 'Contact Us',

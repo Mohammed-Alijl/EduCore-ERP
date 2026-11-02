@@ -1,162 +1,73 @@
-{{-- CMS_SECTION: programs | Editable: title, subtitle, items[] --}}
-@props(['grades' => null, 'cms' => null])
+{{-- CMS_SECTION: programs | Editable: title, subtitle --}}
+@props(['cms' => null])
 
 @php
-    // Use CMS title/subtitle if available
-    $sectionTitle = $cms?->title ?: __('site.programs.academic');
-    $sectionSubtitle = $cms?->subtitle ?: __('site.programs.description');
+    $programsTitle = $cms?->title ?: __('site.programs.title');
+    $programsIntro = $cms?->subtitle ?: __('site.programs.intro');
 
-    // Default fallback images if grades don't have images
-$defaultImages = [
-    asset('assets/site/img/grades/grade-1.jpg'),
-    asset('assets/site/img/grades/grade-2.jpg'),
-    asset('assets/site/img/grades/grade-3.jpg'),
-    asset('assets/site/img/grades/grade-4.jpg'),
-    asset('assets/site/img/grades/grade-5.jpg'),
-    asset('assets/site/img/grades/grade-6.jpg'),
-];
-
-$gradientColors = [
-    'from-blue-500 to-cyan-500',
-    'from-purple-500 to-pink-500',
-    'from-amber-500 to-orange-500',
-    'from-green-500 to-emerald-500',
-    'from-rose-500 to-red-500',
-    'from-indigo-500 to-blue-500',
+    $roles = [
+        __('site.programs.role_1'),
+        __('site.programs.role_2'),
+        __('site.programs.role_3'),
+        __('site.programs.role_4'),
     ];
 
-    // If grades passed, use them; otherwise use empty array
-    $grades = $grades ?? collect([]);
+    $roleIconMarkup = [
+        'dashboard' => '<rect width="7" height="9" x="3" y="3" rx="1"></rect><rect width="7" height="4" x="14" y="3" rx="1"></rect><rect width="7" height="9" x="14" y="10" rx="1"></rect><rect width="7" height="4" x="3" y="15" rx="1"></rect>',
+        'presentation' => '<path d="M2 3h20"></path><path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3"></path><path d="m7 21 5-5 5 5"></path>',
+        'book-open' => '<path d="M12 7v14"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path>',
+        'users' => '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><path d="M9 7a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"></path><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path>',
+    ];
 @endphp
 
-<section id="programs" class="py-24 bg-white relative overflow-hidden">
-    <!-- Background Decoration -->
-    <div class="absolute inset-0 bg-grid-pattern opacity-30"></div>
+<section id="programs" class="bg-school-100 py-16 lg:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col gap-[42px]">
 
-    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <!-- Section Header -->
-        <div x-data="scrollReveal()" x-intersect.once="reveal()" :class="shown ? 'animate-fade-up' : 'opacity-0'"
-            class="text-center max-w-3xl mx-auto mb-16">
-            <span class="inline-block px-4 py-2 bg-school-100 text-school-600 rounded-full text-sm font-semibold mb-4">
-                {{ __('site.programs.title') }}
-            </span>
-            <h2 class="text-4xl sm:text-5xl font-bold text-gray-900 mb-6">
-                {{ $sectionTitle }}
-                <span class="text-gradient">{{ __('site.features.excellence') }}</span>
-                {{ __('site.programs.for_every_student') }}
-            </h2>
-            <p class="text-xl text-gray-600 leading-relaxed">
-                {{ $sectionSubtitle }}
-            </p>
-        </div>
-
-        <!-- Programs Grid -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            @forelse ($grades as $index => $grade)
-                @php
-                    $gradeImage = $grade->image
-                        ? asset('storage/' . $grade->image)
-                        : $defaultImages[$index % count($defaultImages)];
-                    $gradeColor = $gradientColors[$index % count($gradientColors)];
-                    $studentCount = $grade->students()->count();
-                @endphp
-
-                <div x-data="scrollReveal({{ $index * 100 }})" x-intersect.once="reveal()"
-                    :class="shown ? 'animate-fade-up' : 'opacity-0'" class="group">
-                    <div
-                        class="relative h-full bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-500 border border-gray-100">
-                        <!-- Image -->
-                        <div class="relative h-56 overflow-hidden">
-                            <img src="{{ $gradeImage }}" alt="{{ $grade->name }}"
-                                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
-
-                            <!-- Gradient Overlay -->
-                            <div
-                                class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                            </div>
-
-                            <!-- Grade Badge -->
-                            <div
-                                class="absolute top-4 left-4 px-4 py-2 rounded-full bg-white/90 backdrop-blur-sm text-sm font-semibold text-gray-900">
-                                {{ $grade->name }}
-                            </div>
-
-                            <!-- Color Accent Bar -->
-                            <div class="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r {{ $gradeColor }}">
-                            </div>
-                        </div>
-
-                        <!-- Content -->
-                        <div class="p-6">
-                            <h3
-                                class="text-xl font-bold text-gray-900 mb-3 group-hover:text-school-600 transition-colors">
-                                {{ $grade->name }}
-                            </h3>
-                            <p class="text-gray-600 leading-relaxed mb-4">
-                                @if ($grade->notes)
-                                    {{ Str::limit($grade->notes, 120) }}
-                                @else
-                                    {{ __('site.programs.default_desc') }}
-                                @endif
-                            </p>
-
-                            <!-- Stats -->
-                            <div class="flex items-center gap-4 mb-4 text-sm text-gray-500">
-                                <div class="flex items-center gap-1">
-                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                            d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z">
-                                        </path>
-                                    </svg>
-                                    <span>{{ $studentCount }} {{ __('site.hero.students') }}</span>
-                                </div>
-                                <div class="flex items-center gap-1">
-                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                            d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4">
-                                        </path>
-                                    </svg>
-                                    <span>{{ $grade->classrooms()->count() }} {{ __('site.hero.classes') }}</span>
-                                </div>
-                            </div>
-
-                            <!-- Learn More Link -->
-                            <a href="#contact"
-                                class="inline-flex items-center text-school-600 font-semibold hover:text-school-700 transition-colors group/link">
-                                {{ __('site.stats.learn_more') }}
-                                <svg class="w-4 h-4 ml-2 transform group-hover/link:translate-x-2 transition-transform"
-                                    fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                        d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
-                                </svg>
-                            </a>
-                        </div>
+            <!-- Section introduction -->
+            <div x-data="scrollReveal()" x-intersect.once="reveal()" :class="shown ? 'animate-fade-up' : 'opacity-0'"
+                class="grid items-center gap-10 lg:grid-cols-[700px_minmax(0,1fr)] lg:gap-20">
+                <div class="flex flex-col gap-4">
+                    <div class="flex items-center gap-2.5">
+                        <span aria-hidden="true" class="w-[18px] h-0.5 bg-clay"></span>
+                        <p class="text-[12px] font-semibold leading-normal text-school-600 ltr:tracking-[1.6px]">
+                            {{ __('site.programs.label') }}
+                        </p>
                     </div>
+                    <h2 class="font-display text-[34px] sm:text-[42px] ltr:leading-[1.16] rtl:leading-[1.45] text-school-900">
+                        {{ $programsTitle }}
+                    </h2>
                 </div>
-            @empty
-                <div class="col-span-full text-center py-12">
-                    <svg class="w-16 h-16 mx-auto text-gray-300 mb-4" fill="none" stroke="currentColor"
-                        viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4">
-                        </path>
-                    </svg>
-                    <p class="text-gray-500 text-lg">{{ __('site.programs.no_grades') }}</p>
-                </div>
-            @endforelse
-        </div>
+                <p class="text-[15px] leading-[1.55] text-school-500">
+                    {{ $programsIntro }}
+                </p>
+            </div>
 
-        <!-- View All Button -->
-        <div x-data="scrollReveal(600)" x-intersect.once="reveal()" :class="shown ? 'animate-fade-up' : 'opacity-0'"
-            class="text-center mt-12">
-            <a href="#contact"
-                class="inline-flex items-center gap-2 px-8 py-4 bg-gray-900 text-white rounded-2xl font-bold hover:bg-gray-800 transition-all duration-300 hover:-translate-y-1 shadow-lg">
-                {{ __('site.programs.view_all') }}
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3">
-                    </path>
-                </svg>
-            </a>
+            <!-- Role portal cards -->
+            <div x-data="scrollReveal()" x-intersect.once="reveal()" :class="shown ? 'animate-fade-up' : 'opacity-0'"
+                class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                @foreach ($roles as $role)
+                    <article class="border-t border-school-600 pt-6 pb-2 flex flex-col gap-[17px]">
+                        <svg class="size-[26px] text-school-600 shrink-0" fill="none" stroke="currentColor"
+                            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"
+                            aria-hidden="true">
+                            {!! $roleIconMarkup[$role['icon']] !!}
+                        </svg>
+                        <div class="flex flex-col gap-2">
+                            <h3 class="text-[21px] font-semibold text-school-900">{{ $role['name'] }}</h3>
+                            <p class="text-[12px] font-medium text-school-600">{{ $role['subtitle'] }}</p>
+                            <p class="text-[14px] leading-[1.55] text-school-500">{{ $role['description'] }}</p>
+                        </div>
+                        <p class="text-[13px] font-semibold leading-[1.55] text-school-600">{{ $role['link'] }}</p>
+                    </article>
+                @endforeach
+            </div>
+
+            <!-- Access footnote -->
+            <p x-data="scrollReveal()" x-intersect.once="reveal()" :class="shown ? 'animate-fade-up' : 'opacity-0'"
+                class="text-[12px] leading-[1.55] text-school-500">
+                {{ __('site.programs.footnote') }}
+            </p>
         </div>
     </div>
 </section>
