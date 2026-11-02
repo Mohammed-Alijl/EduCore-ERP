@@ -1,130 +1,243 @@
 {{-- CMS_SECTION: hero | Editable: title, subtitle, background, cta_buttons --}}
-@props(['stats' => [], 'cms' => null])
+@props(['cms' => null])
 
 @php
     // Use CMS data if available, otherwise fall back to translations
-    $heroSubtitle = $cms?->subtitle ?: __('site.hero.tagline');
+    $heroTitle = $cms?->title ?: __('site.hero.headline');
+    $heroSubtitle = $cms?->subtitle ?: __('site.hero.description');
+
+    $previewMenu = [
+        __('site.hero.menu_1'),
+        __('site.hero.menu_2'),
+        __('site.hero.menu_3'),
+        __('site.hero.menu_4'),
+        __('site.hero.menu_5'),
+        __('site.hero.menu_6'),
+        __('site.hero.menu_7'),
+    ];
+    $previewCounts = [
+        ['value' => __('site.hero.count_1'), 'label' => __('site.hero.count_1_label')],
+        ['value' => __('site.hero.count_2'), 'label' => __('site.hero.count_2_label')],
+        ['value' => __('site.hero.count_3'), 'label' => __('site.hero.count_3_label')],
+    ];
+    $previewRecords = [
+        ['name' => __('site.hero.record_1'), 'status' => __('site.hero.status_present'), 'absent' => false],
+        ['name' => __('site.hero.record_2'), 'status' => __('site.hero.status_present'), 'absent' => false],
+        ['name' => __('site.hero.record_3'), 'status' => __('site.hero.status_absent'), 'absent' => true],
+        ['name' => __('site.hero.record_4'), 'status' => __('site.hero.status_present'), 'absent' => false],
+    ];
+    $scopeAreas = [
+        ['icon' => 'layers', 'label' => __('site.hero.scope_1')],
+        ['icon' => 'book-open', 'label' => __('site.hero.scope_2')],
+        ['icon' => 'receipt', 'label' => __('site.hero.scope_3')],
+        ['icon' => 'users', 'label' => __('site.hero.scope_4')],
+    ];
+    $scopeIconPaths = [
+        'layers' => 'm12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z|m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65|m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65',
+        'book-open' => 'M12 7v14|M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z',
+        'receipt' => 'M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z',
+        'users' => 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2|M9 7a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z|M22 21v-2a4 4 0 0 0-3-3.87|M16 3.13a4 4 0 0 1 0 7.75',
+    ];
 @endphp
 
-<section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden">
-    <!-- Animated Gradient Background -->
-    <div class="absolute inset-0 bg-hero-gradient animate-gradient"></div>
+<section id="hero" class="relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-[520px_minmax(0,1fr)] gap-12 lg:gap-14 items-center pt-16 sm:pt-20 lg:pt-[76px] pb-16">
 
-    <!-- Decorative Animated Shapes -->
-    <div class="absolute inset-0 overflow-hidden pointer-events-none">
-        <!-- Floating Circles -->
-        <div class="absolute top-20 left-10 w-72 h-72 bg-white/10 rounded-full blur-3xl animate-float"></div>
-        <div
-            class="absolute bottom-20 right-10 w-96 h-96 bg-purple-500/20 rounded-full blur-3xl animate-float-slow animation-delay-1000">
-        </div>
-        <div
-            class="absolute top-1/2 left-1/3 w-64 h-64 bg-indigo-400/20 rounded-full blur-2xl animate-float-fast animation-delay-500">
-        </div>
+            <!-- Hero message -->
+            <div x-data="scrollReveal()" x-intersect.once="reveal()" :class="shown ? 'animate-fade-up' : 'opacity-0'"
+                class="flex flex-col gap-6">
 
-        <!-- Geometric Shapes -->
-        <div class="absolute top-32 right-20 w-20 h-20 border-2 border-white/20 rounded-xl animate-float-slow rotate-12">
-        </div>
-        <div
-            class="absolute bottom-40 left-20 w-16 h-16 border-2 border-white/20 rounded-full animate-float animation-delay-300">
-        </div>
-        <div class="absolute top-1/2 right-1/4 w-12 h-12 bg-white/10 rounded-lg animate-float-fast rotate-45"></div>
-
-        <!-- Animated Blobs -->
-        <div
-            class="absolute -top-40 -right-40 w-80 h-80 bg-gradient-to-br from-purple-400/30 to-pink-400/30 animate-blob blob-shape">
-        </div>
-        <div
-            class="absolute -bottom-40 -left-40 w-80 h-80 bg-gradient-to-br from-blue-400/30 to-cyan-400/30 animate-blob animation-delay-1000 blob-shape">
-        </div>
-
-        <!-- Grid Pattern Overlay -->
-        <div class="absolute inset-0 bg-grid-pattern opacity-20"></div>
-    </div>
-
-    <!-- Content -->
-    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <!-- Logo -->
-        <div class="mb-8 animate-scale-up">
-            @if (setting()->logo_url)
-                <img src="{{ setting()->logo_url }}" alt="{{ setting('school_name') }}"
-                    class="h-32 w-32 sm:h-40 sm:w-40 mx-auto object-contain drop-shadow-2xl">
-            @else
-                <div
-                    class="h-32 w-32 sm:h-40 sm:w-40 mx-auto bg-white/20 backdrop-blur-xl rounded-3xl flex items-center justify-center">
-                    <span class="text-6xl font-bold text-white">{{ substr(setting('school_name'), 0, 1) }}</span>
+                <!-- Section label -->
+                <div class="flex items-center gap-2.5">
+                    <span aria-hidden="true" class="w-[18px] h-0.5 bg-clay rtl:order-last"></span>
+                    <p class="text-[12px] font-semibold leading-normal text-school-600">
+                        {{ __('site.hero.label') }}
+                    </p>
                 </div>
-            @endif
-        </div>
 
-        <!-- School Name -->
-        <h1
-            class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold text-white mb-6 animate-fade-up animation-delay-200">
-            <span class="block drop-shadow-lg">{{ setting('school_name') }}</span>
-        </h1>
+                <h1 class="font-display text-[44px] sm:text-[56px] ltr:lg:text-[64px] rtl:text-[40px] rtl:lg:text-[56px] ltr:leading-[1.16] rtl:leading-[1.45] text-school-900">
+                    {!! nl2br(e($heroTitle)) !!}
+                </h1>
 
-        <!-- Tagline with Typewriter Effect -->
-        <div class="mb-10 animate-fade-up animation-delay-400">
-            <p class="text-xl sm:text-2xl md:text-3xl text-white/90 font-light max-w-3xl mx-auto leading-relaxed">
-                {{ $heroSubtitle }}
-            </p>
-            <div class="mt-4 flex items-center justify-center gap-2 text-white/70">
-                <span class="w-12 h-px bg-white/50"></span>
-                <span class="text-sm font-medium uppercase tracking-widest">{{ __('site.hero.since') }}
-                    {{ setting('foundation_year') ?? date('Y') - 20 }}</span>
-                <span class="w-12 h-px bg-white/50"></span>
-            </div>
-        </div>
+                <p class="text-[17px] leading-relaxed text-school-500">
+                    {{ $heroSubtitle }}
+                </p>
 
-        <!-- CTA Buttons -->
-        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 animate-fade-up animation-delay-600">
-            <a href="#features"
-                class="group px-8 py-4 bg-white text-school-600 rounded-2xl font-bold text-lg shadow-xl hover:shadow-2xl hover:shadow-white/25 transition-all duration-300 hover:-translate-y-1 flex items-center gap-2">
-                {{ __('site.hero.explore_features') }}
-                <svg class="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1" fill="none"
-                    stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3">
-                    </path>
-                </svg>
-            </a>
-            <a href="#contact"
-                class="px-8 py-4 bg-white/10 backdrop-blur-sm text-white border-2 border-white/30 rounded-2xl font-bold text-lg hover:bg-white/20 hover:border-white/50 transition-all duration-300 hover:-translate-y-1">
-                {{ __('site.hero.contact_us') }}
-            </a>
-        </div>
+                <!-- Hero actions -->
+                <div class="flex flex-wrap items-center gap-3 pt-2">
+                    <a href="#contact"
+                        class="order-1 rtl:order-2 inline-flex items-center gap-4.5 h-13 px-[22px] bg-school-600 hover:bg-school-700 text-school-50 text-sm font-semibold rounded transition-colors duration-300">
+                        {{ __('site.hero.cta_demo') }}
+                        <svg class="size-4 rtl:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                            aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-7-7 7 7-7 7">
+                            </path>
+                        </svg>
+                    </a>
+                    <a href="#contact"
+                        class="order-2 rtl:order-1 inline-flex items-center gap-4.5 h-13 px-[22px] border border-school-200 hover:bg-school-100 text-school-900 text-sm font-semibold rounded transition-colors duration-300">
+                        {{ __('site.hero.cta_team') }}
+                        <svg class="size-4 rtl:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                            aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-7-7 7 7-7 7">
+                            </path>
+                        </svg>
+                    </a>
+                </div>
 
-        <!-- Quick Stats Preview -->
-        <div
-            class="mt-16 grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-8 max-w-4xl mx-auto animate-fade-up animation-delay-800">
-            <div class="glass rounded-2xl p-4 sm:p-6 text-center">
-                <div class="text-2xl sm:text-3xl font-bold text-school-600">
-                    {{ number_format($stats['students'] ?? 0) }}+</div>
-                <div class="text-sm text-gray-600 font-medium">{{ __('site.hero.students') }}</div>
+                <p class="text-[12px] leading-relaxed text-school-500">
+                    {{ __('site.hero.note') }}
+                </p>
             </div>
-            <div class="glass rounded-2xl p-4 sm:p-6 text-center">
-                <div class="text-2xl sm:text-3xl font-bold text-school-600">
-                    {{ number_format($stats['teachers'] ?? 0) }}+</div>
-                <div class="text-sm text-gray-600 font-medium">{{ __('site.hero.teachers') }}</div>
-            </div>
-            <div class="glass rounded-2xl p-4 sm:p-6 text-center">
-                <div class="text-2xl sm:text-3xl font-bold text-school-600">
-                    {{ number_format($stats['classrooms'] ?? 0) }}+</div>
-                <div class="text-sm text-gray-600 font-medium">{{ __('site.hero.classes') }}</div>
-            </div>
-            <div class="glass rounded-2xl p-4 sm:p-6 text-center">
-                <div class="text-2xl sm:text-3xl font-bold text-school-600">{{ $stats['years'] ?? 20 }}+</div>
-                <div class="text-sm text-gray-600 font-medium">{{ __('site.hero.years') }}</div>
+
+            <!-- School workspace preview -->
+            <div class="bg-sage rounded-lg p-4 overflow-hidden">
+                <div class="bg-white border border-school-200 rounded-md overflow-hidden">
+
+                    <!-- Application bar -->
+                    <div class="flex items-center justify-between px-5 py-3.5">
+                        <div class="flex items-center gap-2">
+                            <svg class="size-4 text-school-800" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                                aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                    d="M14 22v-4a2 2 0 1 0-4 0v4m8-12 3.447 1.724a1 1 0 0 1 .553.894V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-7.382a1 1 0 0 1 .553-.894L6 10M18 5v17m4-16-7.106-3.553a2 2 0 0 0-1.788 0L6 6M6 5v17">
+                                </path>
+                                <circle cx="12" cy="11" r="2"></circle>
+                            </svg>
+                            <p class="text-[12px] font-semibold text-school-900">{{ __('site.hero.preview_school') }}</p>
+                        </div>
+                        <p class="bg-clay-soft text-clay text-[11px] font-medium px-2 py-1 rounded">
+                            {{ __('site.hero.sample_data') }}
+                        </p>
+                    </div>
+
+                    <div class="h-px bg-school-200"></div>
+
+                    <!-- Application layout -->
+                    <div class="flex items-stretch min-h-[420px]">
+
+                        <!-- Workspace side menu -->
+                        <div class="hidden lg:flex flex-col gap-2 w-[132px] shrink-0 bg-school-50 py-5 px-3">
+                            <p class="text-[10px] leading-relaxed text-school-500">
+                                {{ __('site.hero.workspace_label') }}
+                            </p>
+                            @foreach ($previewMenu as $index => $item)
+                                <div
+                                    class="px-2.5 py-2 rounded {{ $index === 2 ? 'bg-school-100 font-semibold text-school-600' : 'text-school-500' }}">
+                                    <p class="text-[11px] leading-relaxed">{{ $item }}</p>
+                                </div>
+                            @endforeach
+                        </div>
+
+                        <!-- Attendance workspace -->
+                        <div class="flex-1 min-w-0 p-4 sm:p-[22px] flex flex-col gap-4">
+                            <div class="flex items-center justify-between">
+                                <p class="text-xl font-semibold text-school-900">
+                                    {{ __('site.hero.workspace_title') }}
+                                </p>
+                                <svg class="size-4 text-school-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                                    aria-hidden="true">
+                                    <circle cx="12" cy="12" r="1"></circle>
+                                    <circle cx="19" cy="12" r="1"></circle>
+                                    <circle cx="5" cy="12" r="1"></circle>
+                                </svg>
+                            </div>
+
+                            <p class="text-[11px] leading-relaxed text-school-500">
+                                {{ __('site.hero.workspace_date') }}
+                            </p>
+
+                            <!-- Class selection -->
+                            <div class="flex items-center gap-2">
+                                <p class="bg-school-100 text-school-600 text-[11px] font-medium px-2 py-1 rounded">
+                                    {{ __('site.hero.chip_1') }}
+                                </p>
+                                <p class="bg-school-100 text-school-600 text-[11px] font-medium px-2 py-1 rounded">
+                                    {{ __('site.hero.chip_2') }}
+                                </p>
+                            </div>
+
+                            <!-- Attendance summary -->
+                            <div class="grid grid-cols-3 gap-2.5">
+                                @foreach ($previewCounts as $count)
+                                    <div class="bg-school-50 rounded p-2.5">
+                                        <p class="text-[21px] font-semibold text-school-900">{{ $count['value'] }}</p>
+                                        <p class="text-[10px] leading-relaxed text-school-500">{{ $count['label'] }}</p>
+                                    </div>
+                                @endforeach
+                            </div>
+
+                            <!-- Class register -->
+                            <div>
+                                <div class="flex items-start justify-between text-[10px] text-school-500 py-1.5">
+                                    <p>{{ __('site.hero.register_name') }}</p>
+                                    <p>{{ __('site.hero.register_status') }}</p>
+                                </div>
+                                @foreach ($previewRecords as $record)
+                                    <div class="flex items-center justify-between py-2">
+                                        <p class="text-[11px] text-school-900">{{ $record['name'] }}</p>
+                                        <p
+                                            class="text-[11px] font-medium px-2 py-1 rounded {{ $record['absent'] ? 'bg-clay-soft text-clay' : 'bg-school-100 text-school-600' }}">
+                                            {{ $record['status'] }}
+                                        </p>
+                                    </div>
+                                @endforeach
+                            </div>
+
+                            <!-- Export report -->
+                            <div class="mt-auto flex items-center justify-between">
+                                <p class="text-[10px] text-school-500">
+                                    {{ __('site.hero.register_saved') }}
+                                </p>
+                                <p class="flex items-center gap-1 text-[11px] font-semibold text-school-600">
+                                    <span class="sr-only">{{ __('site.hero.register_export') }}</span>
+                                    {{ __('site.hero.register_export') }}
+                                    <svg class="size-3.5 rtl:rotate-180" fill="none" stroke="currentColor"
+                                        viewBox="0 0 24 24" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M5 12h14m-7-7 7 7-7 7"></path>
+                                    </svg>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Preview caption -->
+                <div class="flex items-center justify-between pt-3 px-1">
+                    <p class="text-[10px] leading-relaxed text-school-500">
+                        {{ __('site.hero.caption') }}
+                    </p>
+                    <div class="flex items-center gap-1" aria-hidden="true">
+                        <span class="w-4 h-[5px] rounded-full bg-school-600"></span>
+                        <span class="size-[5px] rounded-full bg-school-300"></span>
+                        <span class="size-[5px] rounded-full bg-school-300"></span>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
 
-    <!-- Scroll Indicator -->
-    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-scroll">
-        <a href="#features" class="flex flex-col items-center gap-2 text-white/70 hover:text-white transition-colors">
-            <span class="text-sm font-medium uppercase tracking-widest">{{ __('site.hero.scroll') }}</span>
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3">
-                </path>
-            </svg>
-        </a>
+    <!-- Platform scope -->
+    <div class="border-b border-school-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div
+                class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6 py-6 text-[12px] leading-relaxed text-school-500">
+                <p class="max-w-[220px] whitespace-pre-line">{{ __('site.hero.scope_note') }}</p>
+                @foreach ($scopeAreas as $area)
+                    <span class="flex items-center gap-2.5 rtl:flex-row-reverse">
+                        <svg class="size-[18px] text-school-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                            aria-hidden="true">
+                            @foreach (explode('|', $scopeIconPaths[$area['icon']]) as $path)
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                    d="{{ $path }}"></path>
+                            @endforeach
+                        </svg>
+                        <span class="text-[13px] font-medium whitespace-nowrap text-school-900">{{ $area['label'] }}</span>
+                    </span>
+                @endforeach
+            </div>
+        </div>
     </div>
 </section>

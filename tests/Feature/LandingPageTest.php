@@ -19,3 +19,12 @@ it('renders the redesigned navigation for guests', function () {
         ->toContain(route('login'))
         ->toContain(route('guardian.login'));
 });
+
+it('renders the redesigned hero', function () {
+    $html = view('components.landing.hero')->render();
+
+    expect($html)
+        ->toContain(__('site.hero.label'))
+        ->toContain(__('site.hero.chip_1'))
+        ->toContain(__('site.hero.scope_1'));
+});

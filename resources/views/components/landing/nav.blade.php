@@ -86,7 +86,7 @@
     <!-- Portal access strip -->
     <div :class="{ 'h-0 overflow-hidden opacity-0': scrolled }"
         class="hidden lg:block overflow-hidden transition-all duration-500">
-        <div class="bg-school-100 border-t border-school-200/80">
+        <div class="bg-sage border-t border-school-200/80">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="flex items-center justify-between text-[12px] py-2.5">
                     <p class="text-school-500">{{ __('site.nav.portal') }}</p>
