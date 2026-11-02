@@ -2,101 +2,74 @@
 <nav x-data="navbar"
     :class="{
         '-translate-y-full': hidden,
-        'bg-white/90 shadow-lg backdrop-blur-xl': scrolled,
-        'bg-transparent': !scrolled
+        'bg-school-50/95 backdrop-blur-md border-school-200 shadow-sm': scrolled,
+        'bg-transparent border-transparent': !scrolled
     }"
-    class="fixed top-0 left-0 right-0 z-50 transition-all duration-500">
+    class="fixed top-0 start-0 end-0 z-50 border-b transition-all duration-500">
+
+    <!-- Main navigation row -->
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex items-center justify-between h-20">
-            <!-- Logo & School Name -->
-            <a href="{{ route('landing-page') }}" class="flex items-center gap-3 group">
+            <!-- Monogram & wordmark -->
+            <a href="{{ route('landing-page') }}" class="flex items-center gap-2.5 group">
                 @if (setting()->logo_url)
                     <img src="{{ setting()->logo_url }}" alt="{{ setting('school_name') }}"
-                        class="h-12 w-12 object-contain transition-transform duration-300 group-hover:scale-110">
+                        class="h-9 w-9 object-contain transition-transform duration-300 group-hover:scale-105">
                 @else
-                    <div
-                        class="h-12 w-12 bg-gradient-to-br from-school-500 to-indigo-600 rounded-xl flex items-center justify-center text-white font-bold text-xl">
-                        {{ substr(setting('school_name'), 0, 1) }}
-                    </div>
+                    <span aria-hidden="true"
+                        class="size-8 bg-school-600 rounded flex items-center justify-center gap-[3px] shrink-0">
+                        <span class="w-1 h-4 bg-school-50 rounded-full"></span>
+                        <span class="w-1 h-[21px] bg-school-50 rounded-full"></span>
+                        <span class="w-1 h-[13px] bg-school-50 rounded-full"></span>
+                    </span>
                 @endif
-                <span :class="scrolled ? 'text-gray-900' : 'text-white'"
-                    class="font-bold text-xl hidden sm:block transition-colors duration-300">
+                <span class="text-[25px] leading-none font-semibold text-school-900 ltr:tracking-tight whitespace-nowrap">
                     {{ setting('school_name') }}
                 </span>
             </a>
 
-            <!-- Desktop Navigation Links -->
-            <div class="hidden md:flex items-center gap-8">
-                <a href="#features"
-                    :class="scrolled ? 'text-gray-700 hover:text-school-600' : 'text-white/90 hover:text-white'"
-                    class="font-medium transition-colors duration-300">
-                    {{ __('site.nav.features') }}
+            <!-- Desktop links -->
+            <div class="hidden lg:flex items-center gap-7 text-[13px] text-school-900">
+                <a href="#features" class="hover:text-school-600 transition-colors duration-300">
+                    {{ __('site.nav.platform') }}
                 </a>
-                <a href="#stats"
-                    :class="scrolled ? 'text-gray-700 hover:text-school-600' : 'text-white/90 hover:text-white'"
-                    class="font-medium transition-colors duration-300">
-                    {{ __('site.nav.statistics') }}
+                <a href="#programs" class="hover:text-school-600 transition-colors duration-300">
+                    {{ __('site.nav.portals') }}
                 </a>
-                <a href="#contact"
-                    :class="scrolled ? 'text-gray-700 hover:text-school-600' : 'text-white/90 hover:text-white'"
-                    class="font-medium transition-colors duration-300">
+                <a href="#faq" class="hover:text-school-600 transition-colors duration-300">
+                    {{ __('site.nav.faqs') }}
+                </a>
+                <a href="#contact" class="hover:text-school-600 transition-colors duration-300">
                     {{ __('site.nav.contact') }}
                 </a>
             </div>
 
-            <!-- Login Buttons & Language Switcher -->
-            <div class="hidden md:flex items-center gap-4">
-                <!-- Language Switcher -->
-                <div x-data="{ open: false }" class="relative">
-                    <button @click="open = !open" @click.outside="open = false"
-                        :class="scrolled ? 'text-gray-700 hover:bg-gray-100' : 'text-white hover:bg-white/10'"
-                        class="flex items-center gap-2 px-4 py-2.5 rounded-xl font-medium transition-all duration-300">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129">
-                            </path>
-                        </svg>
-                        <span class="uppercase">{{ app()->getLocale() }}</span>
-                        <svg class="w-4 h-4" :class="{ 'rotate-180': open }" fill="none" stroke="currentColor"
-                            viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7">
-                            </path>
-                        </svg>
-                    </button>
-
-                    <!-- Language Dropdown -->
-                    <div x-show="open" x-cloak x-transition:enter="transition ease-out duration-200"
-                        x-transition:enter-start="opacity-0 scale-95" x-transition:enter-end="opacity-100 scale-100"
-                        x-transition:leave="transition ease-in duration-150"
-                        x-transition:leave-start="opacity-100 scale-100" x-transition:leave-end="opacity-0 scale-95"
-                        class="absolute right-0 mt-2 w-40 bg-white rounded-xl shadow-lg border border-gray-100 py-2 z-50">
-                        @foreach (LaravelLocalization::getSupportedLocales() as $localeCode => $properties)
+            <!-- Language switch & demo CTA -->
+            <div class="hidden lg:flex items-center gap-6">
+                <div class="flex items-center gap-4 text-[13px] text-school-900">
+                    @foreach (LaravelLocalization::getSupportedLocales() as $localeCode => $properties)
+                        @unless ($localeCode === app()->getLocale())
                             <a href="{{ LaravelLocalization::getLocalizedURL($localeCode, null, [], true) }}"
-                                class="block px-4 py-2 text-gray-700 hover:bg-school-50 hover:text-school-600 transition-colors {{ app()->getLocale() === $localeCode ? 'bg-school-50 text-school-600 font-semibold' : '' }}">
+                                class="hover:text-school-600 transition-colors duration-300">
                                 {{ $properties['native'] }}
                             </a>
-                        @endforeach
-                    </div>
+                        @endunless
+                    @endforeach
                 </div>
-
-                <!-- Student Login -->
-                <a href="{{ route('login') }}"
-                    :class="scrolled ? 'text-school-600 border-school-600 hover:bg-school-50' :
-                        'text-white border-white/50 hover:bg-white/10'"
-                    class="px-5 py-2.5 border-2 rounded-xl font-semibold transition-all duration-300">
-                    {{ __('site.nav.student_login') }}
-                </a>
-
-                <!-- Parent Login -->
-                <a href="{{ route('login') }}"
-                    class="px-5 py-2.5 bg-gradient-to-r from-school-600 to-indigo-600 text-white rounded-xl font-semibold shadow-lg hover:shadow-xl hover:shadow-school-500/25 transition-all duration-300 hover:-translate-y-0.5">
-                    {{ __('site.nav.parent_login') }}
+                <a href="#contact"
+                    class="flex items-center gap-4 h-12 px-6 bg-school-600 hover:bg-school-700 text-school-50 text-sm font-semibold rounded transition-colors duration-300">
+                    {{ __('site.nav.request_demo') }}
+                    <svg class="size-4 rtl:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                        aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-7-7 7 7-7 7">
+                        </path>
+                    </svg>
                 </a>
             </div>
 
-            <!-- Mobile Menu Button -->
-            <button @click="toggleMobileMenu" :class="scrolled ? 'text-gray-900' : 'text-white'"
-                class="md:hidden p-2 rounded-lg transition-colors duration-300" aria-label="Toggle menu">
+            <!-- Mobile menu button -->
+            <button @click="toggleMobileMenu" class="lg:hidden p-2 text-school-900 rounded-lg transition-colors duration-300"
+                aria-label="Toggle menu">
                 <svg x-show="!mobileMenuOpen" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16">
                     </path>
@@ -110,63 +83,119 @@
         </div>
     </div>
 
-    <!-- Mobile Menu -->
+    <!-- Portal access strip -->
+    <div :class="{ 'h-0 overflow-hidden opacity-0': scrolled }"
+        class="hidden lg:block overflow-hidden transition-all duration-500">
+        <div class="bg-school-100 border-t border-school-200/80">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex items-center justify-between text-[12px] py-2.5">
+                    <p class="text-school-500">{{ __('site.nav.portal') }}</p>
+                    <div class="flex items-center gap-7 font-semibold text-school-600">
+                        <a href="{{ route('admin.login') }}" class="hover:text-school-700 transition-colors duration-300">
+                            {{ __('site.nav.sign_in_admin') }}
+                            <svg class="inline size-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                                aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M7 17 17 7m0 0H7m10 0v10"></path>
+                            </svg>
+                        </a>
+                        <a href="{{ route('admin.login') }}" class="hover:text-school-700 transition-colors duration-300">
+                            {{ __('site.nav.sign_in_staff') }}
+                            <svg class="inline size-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                                aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M7 17 17 7m0 0H7m10 0v10"></path>
+                            </svg>
+                        </a>
+                        <a href="{{ route('login') }}" class="hover:text-school-700 transition-colors duration-300">
+                            {{ __('site.nav.sign_in_student') }}
+                            <svg class="inline size-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                                aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M7 17 17 7m0 0H7m10 0v10"></path>
+                            </svg>
+                        </a>
+                        <a href="{{ route('guardian.login') }}" class="hover:text-school-700 transition-colors duration-300">
+                            {{ __('site.nav.sign_in_guardian') }}
+                            <svg class="inline size-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                                aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M7 17 17 7m0 0H7m10 0v10"></path>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile menu -->
     <div x-show="mobileMenuOpen" x-cloak x-transition:enter="transition ease-out duration-300"
         x-transition:enter-start="opacity-0 -translate-y-4" x-transition:enter-end="opacity-100 translate-y-0"
         x-transition:leave="transition ease-in duration-200" x-transition:leave-start="opacity-100 translate-y-0"
         x-transition:leave-end="opacity-0 -translate-y-4" @click.outside="closeMobileMenu"
-        class="md:hidden bg-white/95 backdrop-blur-xl border-t border-gray-100">
-        <div class="px-4 py-6 space-y-4">
+        class="lg:hidden bg-school-50/95 backdrop-blur-md border-t border-school-200">
+        <div class="px-4 py-6 space-y-4 text-school-900">
             <a href="#features" @click="closeMobileMenu"
-                class="block px-4 py-3 text-gray-700 hover:text-school-600 hover:bg-school-50 rounded-xl font-medium transition-colors">
-                {{ __('site.nav.features') }}
+                class="block px-4 py-3 text-[13px] hover:text-school-600 hover:bg-school-100 rounded-lg transition-colors">
+                {{ __('site.nav.platform') }}
             </a>
-            <a href="#stats" @click="closeMobileMenu"
-                class="block px-4 py-3 text-gray-700 hover:text-school-600 hover:bg-school-50 rounded-xl font-medium transition-colors">
-                {{ __('site.nav.statistics') }}
+            <a href="#programs" @click="closeMobileMenu"
+                class="block px-4 py-3 text-[13px] hover:text-school-600 hover:bg-school-100 rounded-lg transition-colors">
+                {{ __('site.nav.portals') }}
+            </a>
+            <a href="#faq" @click="closeMobileMenu"
+                class="block px-4 py-3 text-[13px] hover:text-school-600 hover:bg-school-100 rounded-lg transition-colors">
+                {{ __('site.nav.faqs') }}
             </a>
             <a href="#contact" @click="closeMobileMenu"
-                class="block px-4 py-3 text-gray-700 hover:text-school-600 hover:bg-school-50 rounded-xl font-medium transition-colors">
+                class="block px-4 py-3 text-[13px] hover:text-school-600 hover:bg-school-100 rounded-lg transition-colors">
                 {{ __('site.nav.contact') }}
             </a>
-            <hr class="border-gray-200">
 
-            <!-- Language Switcher -->
-            <div x-data="{ langOpen: false }">
-                <button @click="langOpen = !langOpen"
-                    class="w-full flex items-center justify-between px-4 py-3 text-gray-700 hover:text-school-600 hover:bg-school-50 rounded-xl font-medium transition-colors">
-                    <span class="flex items-center gap-2">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129">
-                            </path>
-                        </svg>
-                        {{ __('site.nav.language') }}
-                    </span>
-                    <svg class="w-4 h-4" :class="{ 'rotate-180': langOpen }" fill="none" stroke="currentColor"
-                        viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7">
-                        </path>
-                    </svg>
-                </button>
-                <div x-show="langOpen" x-cloak class="mt-2 ml-8 space-y-2">
-                    @foreach (LaravelLocalization::getSupportedLocales() as $localeCode => $properties)
+            <hr class="border-school-200">
+
+            <!-- Language switcher -->
+            <div class="flex items-center gap-4 px-4 py-2 text-[13px]">
+                <span class="text-school-500">{{ __('site.nav.language') }}</span>
+                @foreach (LaravelLocalization::getSupportedLocales() as $localeCode => $properties)
+                    @unless ($localeCode === app()->getLocale())
                         <a href="{{ LaravelLocalization::getLocalizedURL($localeCode, null, [], true) }}"
-                            class="block px-4 py-2 text-sm text-gray-600 hover:text-school-600 {{ app()->getLocale() === $localeCode ? 'text-school-600 font-semibold' : '' }}">
+                            class="font-semibold hover:text-school-600 transition-colors">
                             {{ $properties['native'] }}
                         </a>
-                    @endforeach
-                </div>
+                    @endunless
+                @endforeach
             </div>
 
-            <hr class="border-gray-200">
-            <a href="{{ route('login') }}"
-                class="block px-4 py-3 text-center text-school-600 border-2 border-school-600 rounded-xl font-semibold hover:bg-school-50 transition-colors">
-                {{ __('site.nav.student_login') }}
-            </a>
-            <a href="{{ route('login') }}"
-                class="block px-4 py-3 text-center text-white bg-gradient-to-r from-school-600 to-indigo-600 rounded-xl font-semibold hover:shadow-lg transition-all">
-                {{ __('site.nav.parent_login') }}
+            <hr class="border-school-200">
+
+            <!-- Portal sign-in links -->
+            <div class="flex flex-col gap-1 px-4 py-2 text-[13px] font-semibold text-school-600">
+                <a href="{{ route('admin.login') }}" @click="closeMobileMenu" class="py-1.5 hover:text-school-700">
+                    {{ __('site.nav.sign_in_admin') }}
+                </a>
+                <a href="{{ route('admin.login') }}" @click="closeMobileMenu" class="py-1.5 hover:text-school-700">
+                    {{ __('site.nav.sign_in_staff') }}
+                </a>
+                <a href="{{ route('login') }}" @click="closeMobileMenu" class="py-1.5 hover:text-school-700">
+                    {{ __('site.nav.sign_in_student') }}
+                </a>
+                <a href="{{ route('guardian.login') }}" @click="closeMobileMenu" class="py-1.5 hover:text-school-700">
+                    {{ __('site.nav.sign_in_guardian') }}
+                </a>
+            </div>
+
+            <hr class="border-school-200">
+
+            <a href="#contact" @click="closeMobileMenu"
+                class="flex items-center justify-center gap-4 h-12 bg-school-600 text-school-50 text-sm font-semibold rounded transition-colors hover:bg-school-700">
+                {{ __('site.nav.request_demo') }}
+                <svg class="size-4 rtl:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                    aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-7-7 7 7-7 7">
+                    </path>
+                </svg>
             </a>
         </div>
     </div>

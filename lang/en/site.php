@@ -2,12 +2,16 @@
 
 return [
     'nav' => [
-        'home' => 'Home',
-        'features' => 'Features',
-        'statistics' => 'Statistics',
+        'platform' => 'Platform',
+        'portals' => 'Portals',
+        'faqs' => 'FAQs',
         'contact' => 'Contact',
-        'student_login' => 'Student Login',
-        'parent_login' => 'Parent Login',
+        'request_demo' => 'Request a demo',
+        'portal' => 'Already part of a school? Sign in to your portal.',
+        'sign_in_admin' => 'Admin',
+        'sign_in_staff' => 'Staff',
+        'sign_in_student' => 'Student',
+        'sign_in_guardian' => 'Guardian',
         'language' => 'Language',
     ],
     'hero' => [

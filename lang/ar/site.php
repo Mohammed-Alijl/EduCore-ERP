@@ -2,12 +2,16 @@
 
 return [
     'nav' => [
-        'home' => 'الرئيسية',
-        'features' => 'المميزات',
-        'statistics' => 'الإحصائيات',
-        'contact' => 'اتصل بنا',
-        'student_login' => 'دخول الطالب',
-        'parent_login' => 'دخول ولي الأمر',
+        'platform' => 'المنصة',
+        'portals' => 'البوابات',
+        'faqs' => 'الأسئلة الشائعة',
+        'contact' => 'تواصل معنا',
+        'request_demo' => 'اطلب عرضًا توضيحيًا',
+        'portal' => 'لديك حساب في مدرستك؟',
+        'sign_in_admin' => 'الإدارة',
+        'sign_in_staff' => 'الموظفون',
+        'sign_in_student' => 'الطلاب',
+        'sign_in_guardian' => 'أولياء الأمور',
         'language' => 'اللغة',
     ],
     'hero' => [
