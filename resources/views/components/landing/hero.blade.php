@@ -32,6 +32,10 @@
         ['icon' => 'receipt', 'label' => __('site.hero.scope_3')],
         ['icon' => 'users', 'label' => __('site.hero.scope_4')],
     ];
+
+    // The Arabic frame keeps the four areas left-to-right and moves the note
+    // to the line end, so reverse the areas for RTL and let the DOM flow.
+    $scopeItems = app()->getLocale() === 'ar' ? array_reverse($scopeAreas) : $scopeAreas;
     $scopeIconPaths = [
         'layers' => 'm12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z|m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65|m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65',
         'book-open' => 'M12 7v14|M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z',
@@ -50,7 +54,7 @@
 
                 <!-- Section label -->
                 <div class="flex items-center gap-2.5">
-                    <span aria-hidden="true" class="w-[18px] h-0.5 bg-clay rtl:order-last"></span>
+                    <span aria-hidden="true" class="w-[18px] h-0.5 bg-clay"></span>
                     <p class="text-[12px] font-semibold leading-normal text-school-600">
                         {{ __('site.hero.label') }}
                     </p>
@@ -225,8 +229,8 @@
             <div
                 class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6 py-6 text-[12px] leading-relaxed text-school-500">
                 <p class="max-w-[220px] whitespace-pre-line">{{ __('site.hero.scope_note') }}</p>
-                @foreach ($scopeAreas as $area)
-                    <span class="flex items-center gap-2.5 rtl:flex-row-reverse">
+                @foreach ($scopeItems as $area)
+                    <span class="flex items-center gap-2.5">
                         <svg class="size-[18px] text-school-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"
                             aria-hidden="true">
                             @foreach (explode('|', $scopeIconPaths[$area['icon']]) as $path)

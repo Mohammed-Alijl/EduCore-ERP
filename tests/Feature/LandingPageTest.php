@@ -1,6 +1,8 @@
 <?php
 
-uses(Illuminate\Foundation\Testing\RefreshDatabase::class);
+use Illuminate\Foundation\Testing\RefreshDatabase;
+
+uses(RefreshDatabase::class);
 
 it('sends bare visitors to their locale', function () {
     $this->get('/')->assertRedirect();
@@ -27,4 +29,12 @@ it('renders the redesigned hero', function () {
         ->toContain(__('site.hero.label'))
         ->toContain(__('site.hero.chip_1'))
         ->toContain(__('site.hero.scope_1'));
+});
+
+it('renders the connected school day section', function () {
+    $html = view('components.landing.features')->render();
+
+    expect($html)
+        ->toContain(__('site.features.label'))
+        ->toContain(__('site.features.step_1_title'));
 });
