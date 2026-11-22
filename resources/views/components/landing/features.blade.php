@@ -35,6 +35,16 @@
         'calendar-days' => 'M8 2v4|M16 2v4|M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z|M3 10h18|M8 14h.01|M12 14h.01|M16 14h.01|M8 18h.01|M12 18h.01|M16 18h.01',
         'clipboard-check' => 'M9 2h6a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1Z|M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2|m9 14 2 2 4-4',
     ];
+
+    if (! empty($cms?->content['items'])) {
+        $steps = collect($cms->content['items'])->values()->map(fn ($item, $index) => [
+            'number' => str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT),
+            'icon' => array_key_exists($item['icon'] ?? '', $stepIconPaths) ? $item['icon'] : 'layers',
+            'title' => ($item['title_'.app()->getLocale()] ?? '') ?: ($item['title_en'] ?? ''),
+            'description' => ($item['desc_'.app()->getLocale()] ?? '') ?: ($item['desc_en'] ?? ''),
+            'chain' => $item['chain_'.app()->getLocale()] ?? $item['chain_en'] ?? '',
+        ])->all();
+    }
 @endphp
 
 <section id="features" class="py-16 lg:py-20">

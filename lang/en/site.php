@@ -2,6 +2,7 @@
 
 return [
     'nav' => [
+        'home' => 'Home',
         'platform' => 'Platform',
         'portals' => 'Portals',
         'faqs' => 'FAQs',
@@ -166,19 +167,6 @@ return [
                 'receipt' => 'Receipt RCT-026 · Ready to print',
             ],
         ],
-    ],
-    'stats' => [
-        'students_enrolled' => 'Students Enrolled',
-        'expert_teachers' => 'Expert Teachers',
-        'active_classes' => 'Active Classes',
-        'years_of_excellence' => 'Years of Excellence',
-        'by_the_numbers' => 'By The Numbers',
-        'our' => 'Our',
-        'achievements' => 'Achievements',
-        'description' => 'Numbers that reflect our commitment to educational excellence and continuous growth.',
-        'join_us' => 'Join thousands of satisfied parents and students who trust us for quality education. Our results speak for themselves.',
-        'start_journey' => 'Start Your Journey',
-        'learn_more' => 'Learn More',
     ],
     'about' => [
         'innovation' => 'Innovation',
@@ -352,33 +340,6 @@ return [
             ['question' => 'How do people get access?', 'answer' => 'Each person signs in to their portal with a school account. Role permissions control what they can view or do, and the activity log records every action. There is no public account signup.'],
             ['question' => 'What can we explore in a demo?', 'answer' => 'Choose the workflows that matter to your team: setting up a school year, managing attendance and exams, or following fees through to receipts. Use the form below to request a walkthrough or ask a question.'],
         ],
-    ],
-    'newsletter' => [
-        'title' => 'Stay Updated with School News',
-        'description' => 'Subscribe to our newsletter for the latest updates, events, and educational insights.',
-        'email_placeholder' => 'Enter your email',
-        'subscribe' => 'Subscribe',
-        'subscribing' => 'Subscribing...',
-        'subscribed' => 'Subscribed!',
-        'privacy' => 'We respect your privacy. Unsubscribe at any time.',
-    ],
-    'testimonials' => [
-        'role1' => 'Parent of 2 Students',
-        'content1' => 'The dedication of the teachers here is remarkable. My children have grown so much academically and personally. I couldn\'t be happier with our decision to enroll them.',
-        'role2' => 'Alumni - Class of 2022',
-        'content2' => 'This school prepared me incredibly well for university. The critical thinking skills and work ethic I developed here have been invaluable in my academic journey.',
-        'role3' => 'Parent',
-        'content3' => 'The school\'s focus on both academics and character development sets it apart. My daughter has become more confident and passionate about learning.',
-        'role4' => 'Parent & School Board Member',
-        'content4' => 'As both a parent and board member, I\'ve seen firsthand the commitment to excellence. The innovative teaching methods and caring environment make this school exceptional.',
-        'role5' => 'Current Student - Grade 11',
-        'content5' => 'I love coming to school every day! The teachers make learning fun and engaging. I\'ve discovered passions I never knew I had.',
-        'role6' => 'Parent',
-        'content6' => 'The community here is incredible. We\'ve made lifelong friends among other families. The school truly feels like an extended family.',
-        'title' => 'Testimonials',
-        'heading' => 'What Our',
-        'subheading' => 'Community Says',
-        'description' => 'Hear from parents, students, and alumni about their experiences at our school.',
     ],
     'footer' => [
         'madar' => [

@@ -11,6 +11,8 @@ use Illuminate\Support\Facades\Storage;
 
 class CmsService
 {
+    public const LANDING_SECTIONS = ['hero', 'features', 'operations', 'programs', 'about', 'faq', 'contact', 'footer'];
+
     public function storeContactInquiry(array $data): ContactInquiry
     {
         return ContactInquiry::create($data);
@@ -22,7 +24,7 @@ class CmsService
     public function getLandingPage(): ?CmsPage
     {
         return CmsPage::landing()->published()->with(['sections' => function ($q) {
-            $q->visible()->ordered();
+            $q->whereIn('section_key', self::LANDING_SECTIONS)->visible()->ordered();
         }])->first();
     }
 
@@ -37,7 +39,7 @@ class CmsService
             return collect();
         }
 
-        return $page->sections()->ordered()->get();
+        return $page->sections()->whereIn('section_key', self::LANDING_SECTIONS)->ordered()->get();
     }
 
     /**

@@ -44,7 +44,7 @@
                             <p class="mt-3 text-muted">{{ __('admin.CMS.cms.no_sections') }}</p>
                         </div>
                     @else
-                        <div class="cms-sections-grid" id="sections-sortable">
+                        <div class="cms-sections-grid" id="sections-sortable" data-toggle-url="{{ route('admin.CMS.cms.sections.toggle', ['section' => '__SECTION__']) }}">
                             @foreach($sections as $section)
                                 <div class="cms-section-card {{ !$section->is_visible ? 'cms-section-hidden' : '' }}"
                                      data-id="{{ $section->id }}">
@@ -62,20 +62,14 @@
                                             @case('about')
                                                 <i class="las la-info-circle"></i>
                                                 @break
-                                            @case('stats')
-                                                <i class="las la-chart-bar"></i>
+                                            @case('operations')
+                                                <i class="las la-tasks"></i>
                                                 @break
                                             @case('programs')
                                                 <i class="las la-graduation-cap"></i>
                                                 @break
-                                            @case('testimonials')
-                                                <i class="las la-quote-right"></i>
-                                                @break
                                             @case('faq')
                                                 <i class="las la-question-circle"></i>
-                                                @break
-                                            @case('newsletter')
-                                                <i class="las la-envelope-open"></i>
                                                 @break
                                             @case('contact')
                                                 <i class="las la-phone"></i>
@@ -179,7 +173,7 @@
                 const $card = $toggle.closest('.cms-section-card');
 
                 $.ajax({
-                    url: "{{ url('admin/cms/sections') }}/" + sectionId + "/toggle",
+                    url: document.getElementById('sections-sortable').dataset.toggleUrl.replace('__SECTION__', sectionId),
                     method: 'PATCH',
                     data: {
                         _token: '{{ csrf_token() }}'

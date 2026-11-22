@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use App\Models\Cms\CmsPage;
 use App\Models\Cms\CmsSection;
+use App\Services\CMS\CmsService;
 use Illuminate\Database\Seeder;
 
 class CmsSeeder extends Seeder
@@ -20,89 +21,67 @@ class CmsSeeder extends Seeder
             ]
         );
 
-        $sections = [
-            [
-                'section_key' => 'hero',
-                'title' => ['en' => 'Hero Section', 'ar' => 'القسم الرئيسي'],
-                'sort_order' => 1,
-                'content' => ['tagline' => null, 'cta_primary' => null, 'cta_secondary' => null],
-                'images' => ['background' => null],
-                'settings' => ['show_stats' => true, 'show_scroll_indicator' => true],
-            ],
-            [
-                'section_key' => 'features',
-                'title' => ['en' => 'Features', 'ar' => 'المميزات'],
-                'sort_order' => 2,
-                'content' => ['items' => null],
-                'settings' => [],
-            ],
-            [
-                'section_key' => 'about',
-                'title' => ['en' => 'About Us', 'ar' => 'من نحن'],
-                'sort_order' => 3,
-                'content' => ['values' => null, 'description' => null],
-                'images' => ['main' => null, 'secondary_1' => null, 'secondary_2' => null],
-                'settings' => [],
-            ],
-            [
-                'section_key' => 'stats',
-                'title' => ['en' => 'Statistics', 'ar' => 'الإحصائيات'],
-                'sort_order' => 4,
-                'content' => ['custom_stats' => null],
-                'settings' => ['use_live_stats' => true],
-            ],
-            [
-                'section_key' => 'programs',
-                'title' => ['en' => 'Programs', 'ar' => 'البرامج'],
-                'sort_order' => 5,
-                'content' => [],
-                'settings' => ['show_student_count' => true],
-            ],
-            [
-                'section_key' => 'testimonials',
-                'title' => ['en' => 'Testimonials', 'ar' => 'آراء العملاء'],
-                'sort_order' => 6,
-                'content' => ['items' => null],
-                'settings' => ['autoplay_speed' => 5000],
-            ],
-            [
-                'section_key' => 'faq',
-                'title' => ['en' => 'FAQ', 'ar' => 'الأسئلة الشائعة'],
-                'sort_order' => 7,
-                'content' => ['items' => null],
-                'settings' => [],
-            ],
-            [
-                'section_key' => 'newsletter',
-                'title' => ['en' => 'Newsletter', 'ar' => 'النشرة البريدية'],
-                'sort_order' => 8,
-                'content' => [],
-                'settings' => [],
-            ],
-            [
-                'section_key' => 'contact',
-                'title' => ['en' => 'Contact', 'ar' => 'اتصل بنا'],
-                'sort_order' => 9,
-                'content' => ['social_links' => null, 'map_url' => null],
-                'settings' => ['show_contact_form' => true],
-            ],
-            [
-                'section_key' => 'footer',
-                'title' => ['en' => 'Footer', 'ar' => 'التذييل'],
-                'sort_order' => 10,
-                'content' => ['copyright_text' => null, 'quick_links' => null],
-                'settings' => [],
-            ],
+        $legacyOrder = ['hero', 'features', 'about', 'stats', 'programs', 'testimonials', 'faq', 'newsletter', 'contact', 'footer'];
+        $existing = $landingPage->sections()->get();
+        $upgradeOrder = $existing->pluck('section_key')->all() === $legacyOrder
+            && $existing->pluck('sort_order')->all() === range(1, 10);
+        $lastOrder = (int) $existing->max('sort_order');
+        $copyKeys = [
+            'hero' => ['hero.headline', 'hero.description'],
+            'features' => ['features.title', 'features.intro'],
+            'operations' => ['operations.title', null],
+            'programs' => ['programs.title', 'programs.intro'],
+            'about' => ['about.control.title', 'about.control.intro'],
+            'faq' => ['faq.lead', 'faq.intro'],
+            'contact' => ['contact.demo.title', 'contact.demo.intro'],
+            'footer' => [null, 'footer.madar.description'],
+        ];
+        $legacyTitles = [
+            'hero' => ['en' => 'Hero Section', 'ar' => 'القسم الرئيسي'],
+            'features' => ['en' => 'Features', 'ar' => 'المميزات'],
+            'programs' => ['en' => 'Programs', 'ar' => 'البرامج'],
+            'about' => ['en' => 'About Us', 'ar' => 'من نحن'],
+            'faq' => ['en' => 'FAQ', 'ar' => 'الأسئلة الشائعة'],
+            'contact' => ['en' => 'Contact', 'ar' => 'اتصل بنا'],
+            'footer' => ['en' => 'Footer', 'ar' => 'التذييل'],
         ];
 
-        foreach ($sections as $section) {
-            CmsSection::firstOrCreate(
-                [
-                    'cms_page_id' => $landingPage->id,
-                    'section_key' => $section['section_key'],
-                ],
-                array_merge($section, ['cms_page_id' => $landingPage->id])
-            );
+        foreach (CmsService::LANDING_SECTIONS as $index => $key) {
+            $defaults = ['title' => [], 'subtitle' => [], 'content' => []];
+            foreach (['en', 'ar'] as $locale) {
+                $defaults['title'][$locale] = $copyKeys[$key][0] ? __('site.'.$copyKeys[$key][0], [], $locale) : '';
+                $defaults['subtitle'][$locale] = $copyKeys[$key][1] ? __('site.'.$copyKeys[$key][1], [], $locale) : '';
+                if ($key === 'faq') {
+                    foreach (__('site.faq.items', [], $locale) as $itemIndex => $item) {
+                        $defaults['content']['items'][$itemIndex]['question_'.$locale] = $item['question'];
+                        $defaults['content']['items'][$itemIndex]['answer_'.$locale] = $item['answer'];
+                    }
+                }
+                if ($key === 'features') {
+                    foreach (['layers', 'calendar-days', 'clipboard-check'] as $itemIndex => $icon) {
+                        $number = $itemIndex + 1;
+                        $defaults['content']['items'][$itemIndex]['title_'.$locale] = __("site.features.step_{$number}_title", [], $locale);
+                        $defaults['content']['items'][$itemIndex]['desc_'.$locale] = __("site.features.step_{$number}_desc", [], $locale);
+                        $defaults['content']['items'][$itemIndex]['chain_'.$locale] = __("site.features.step_{$number}_chain", [], $locale);
+                        $defaults['content']['items'][$itemIndex]['icon'] = $icon;
+                    }
+                }
+            }
+            $defaults['sort_order'] = $existing->isEmpty() || $upgradeOrder ? $index + 1 : ++$lastOrder;
+            $section = CmsSection::firstOrCreate(['cms_page_id' => $landingPage->id, 'section_key' => $key], $defaults);
+
+            // Replace only known seed labels, never an editor's custom copy or order.
+            foreach ($legacyTitles[$key] ?? [] as $locale => $oldTitle) {
+                if ($section->getTranslation('title', $locale, false) === $oldTitle) {
+                    $section->setTranslation('title', $locale, $defaults['title'][$locale]);
+                }
+            }
+            if ($upgradeOrder) {
+                $section->sort_order = $index + 1;
+            }
+            if ($section->isDirty()) {
+                $section->save();
+            }
         }
 
         // ─── Legal Pages ───
