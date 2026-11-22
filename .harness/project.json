@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "detectedAt": "2026-11-22T11:10:03.252422+00:00",
+  "stacks": [
+    "node",
+    "php",
+    "laravel"
+  ],
+  "evidence": [
+    "package.json",
+    "composer.json",
+    "artisan"
+  ],
+  "commands": {
+    "install": "npm install",
+    "test": "php artisan test",
+    "lint": "vendor/bin/pint --dirty --test",
+    "typecheck": null,
+    "build": "npm run build",
+    "smoke": null
+  },
+  "notes": [
+    "Commands are detected heuristically. Review them before relying on them.",
+    "A null command means that verification is not configured or could not be detected."
+  ]
+}

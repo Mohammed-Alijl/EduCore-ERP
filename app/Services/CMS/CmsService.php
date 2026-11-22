@@ -4,12 +4,18 @@ namespace App\Services\CMS;
 
 use App\Models\Cms\CmsPage;
 use App\Models\Cms\CmsSection;
+use App\Models\Cms\ContactInquiry;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Storage;
 
 class CmsService
 {
+    public function storeContactInquiry(array $data): ContactInquiry
+    {
+        return ContactInquiry::create($data);
+    }
+
     /**
      * Get the landing page with all visible sections ordered.
      */

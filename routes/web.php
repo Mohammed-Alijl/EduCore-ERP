@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Site\ContactInquiryController;
 use App\Http\Controllers\Site\LandingController;
 use App\Http\Controllers\Site\LegalController;
 use Illuminate\Support\Facades\Route;
@@ -14,6 +15,9 @@ Route::group(
         Route::middleware('throttle:web')->group(function () {
 
             Route::get('/', [LandingController::class, 'index'])->name('landing-page');
+
+            Route::post('/contact-inquiries', [ContactInquiryController::class, 'store'])
+                ->middleware('throttle:5,1')->name('contact-inquiries.store');
 
             // Legal Pages
             Route::get('/privacy-policy', [LegalController::class, 'privacy'])->name('privacy-policy');

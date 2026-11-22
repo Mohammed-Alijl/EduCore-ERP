@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "active": "landing-redesign",
+  "features": [{
+    "id": "landing-redesign",
+    "status": "active",
+    "description": "Implement approved bilingual Madar landing design, real inquiries, and matching CMS sections on feature/landing-redesign. Tasks 1–8 committed; Tasks 9–12 remaining."
+  }],
+  "statusValues": [
+    "not_started",
+    "active",
+    "passing",
+    "blocked"
+  ]
+}
