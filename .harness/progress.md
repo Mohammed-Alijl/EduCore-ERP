@@ -3,7 +3,7 @@
 ## Current status
 
 - Initialized: 2026-11-22T11:10:03.254920+00:00
-- Feature: landing-redesign (branch feature/landing-redesign); implementation/accepted review fixes verified, no active implementation task. Keep branch unmerged/unpushed.
+- Feature: landing-redesign (local main, merged from feature/landing-redesign); implementation/accepted review fixes verified, no active implementation task. No push or deployment.
 - Completed: Tasks 1–8 through 070dd01; local ledger at .superpowers/sdd/2026-11-01-landing-redesign/progress.md.
 - [x] Task 9: inquiry endpoint, contact section, validation and persistence tests (17 focused tests / 77 assertions; Pint; Vite build 23.59s).
 - Task 9 ruling: reuse CMS service for one private inquiry write; normal POST plus JSON support. No email delivery/admin inbox added. Additive migration not applied to the real database.
@@ -50,7 +50,7 @@
 - Browser QA limitation: two simultaneous browser processes hit transient navigation timeouts; standalone navigation diagnosis and sequential full responsive/functional reruns passed. No application changes were made for the QA timing issue.
 - Checks not configured: standalone typecheck and harness smoke remain unavailable, not passing. Manual browser checks above are separate evidence.
 - Final harness gate: `project-harness verify` → configured test/lint/build passed (62 tests / 369 assertions, 10.88s; Pint check pass; Vite 36.42s). `.harness/last-verification.json` records typecheck/smoke as unavailable, not passing.
-- Handoff: all implementation and review fixes committed locally on feature/landing-redesign; no push or merge. Do not rerun implementation/review. Operator deployment still needs the additive inquiry migration, preservation-safe CMS reseeding and operational/legal checks; the real database was untouched.
+- Pre-merge handoff: all implementation and review fixes committed locally on feature/landing-redesign; no push or merge at that stage. Do not rerun implementation/review. Operator deployment still needs the additive inquiry migration, preservation-safe CMS reseeding and operational/legal checks; the real database was untouched.
 
 ## Handoff 2026-11-22T15:32:56.012086+00:00
 
@@ -59,6 +59,19 @@
 - Next agent: read `AGENTS.md`, then continue only the active feature.
 
 ## Handoff 2026-11-22T15:37:41.280597+00:00
+
+- Run `harness verify` and record the result above.
+- Active feature: inspect `.harness/features.json`.
+- Next agent: read `AGENTS.md`, then continue only the active feature.
+
+## Local main integration
+
+- User authorized merging into main. `git pull --ff-only` reported already up to date; `git merge --no-edit feature/landing-redesign` fast-forwarded main from 25ffd4d to cfc6870 without conflicts.
+- Post-merge `project-harness verify`: 62 tests / 369 assertions passed (11.05s), Pint check passed, Vite build passed (30.18s; existing shared-app chunk warning). Standalone typecheck/harness smoke remain unconfigured, not passing.
+- `git merge-base --is-ancestor feature/landing-redesign main` exited 0, confirming all feature commits are included in main.
+- Feature branch retained. Nothing pushed or deployed; real database untouched. Inquiry migration, preservation-safe CMS reseeding and the previously deferred polish remain pending.
+
+## Handoff 2026-11-22T16:26:13.429349+00:00
 
 - Run `harness verify` and record the result above.
 - Active feature: inspect `.harness/features.json`.

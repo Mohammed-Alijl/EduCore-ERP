@@ -4,7 +4,7 @@
   "features": [{
     "id": "landing-redesign",
     "status": "passing",
-    "description": "Approved bilingual Madar landing, real inquiries and CMS alignment implemented on feature/landing-redesign. Tasks 1–12 and accepted review fixes verified by tests/lint/build plus EN/AR browser QA; standalone typecheck/harness smoke unconfigured. Leave unmerged and unpushed."
+    "description": "Approved bilingual Madar landing, real inquiries and CMS alignment merged locally into main from feature/landing-redesign. Tasks 1–12 and accepted review fixes verified by tests/lint/build plus EN/AR browser QA; standalone typecheck/harness smoke unconfigured. Not pushed or deployed."
   }],
   "statusValues": [
     "not_started",
