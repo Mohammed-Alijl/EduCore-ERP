@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "active": "landing-redesign",
+  "active": null,
   "features": [{
     "id": "landing-redesign",
-    "status": "active",
-    "description": "Implement approved bilingual Madar landing design, real inquiries, and matching CMS sections on feature/landing-redesign. Tasks 1–8 committed; Tasks 9–12 remaining."
+    "status": "passing",
+    "description": "Approved bilingual Madar landing, real inquiries and CMS alignment implemented on feature/landing-redesign. Tasks 1–12 and accepted review fixes verified by tests/lint/build plus EN/AR browser QA; standalone typecheck/harness smoke unconfigured. Leave unmerged and unpushed."
   }],
   "statusValues": [
     "not_started",

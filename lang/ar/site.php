@@ -14,6 +14,7 @@ return [
         'sign_in_student' => 'الطلاب',
         'sign_in_guardian' => 'أولياء الأمور',
         'language' => 'اللغة',
+        'toggle_menu' => 'تبديل القائمة',
     ],
     'hero' => [
         'label' => 'إدارة مدرسية سحابية، برؤية أوضح',

@@ -1,18 +1,19 @@
 {{-- CMS_SECTION: faq | Editable: title, subtitle, items[] --}}
-@props(['cms' => null])
+@props(['cms' => null, 'visibleSections' => \App\Services\CMS\CmsService::LANDING_SECTIONS])
 
 @php
     $faqTitle = $cms?->title ?: __('site.faq.lead');
     $faqIntro = $cms?->subtitle ?: __('site.faq.intro');
 
-    $cmsItems = $cms?->content['items'] ?? null;
-
-    $items = ! empty($cmsItems)
-        ? collect($cmsItems)->map(fn ($item) => [
-            'question' => $item['question_'.app()->getLocale()] ?? $item['question_en'] ?? '',
-            'answer' => $item['answer_'.app()->getLocale()] ?? $item['answer_en'] ?? '',
-        ])->toArray()
-        : __('site.faq.items');
+    $storedItems = data_get($cms?->content, 'items');
+    $cmsItems = collect(is_array($storedItems) ? $storedItems : [])
+        ->filter(fn ($item) => is_array($item))
+        ->map(fn ($item) => array_map(fn ($value) => is_string($value) ? trim($value) : '', $item))
+        ->map(fn ($item) => [
+            'question' => ($item['question_'.app()->getLocale()] ?? '') ?: ($item['question_en'] ?? ''),
+            'answer' => ($item['answer_'.app()->getLocale()] ?? '') ?: ($item['answer_en'] ?? ''),
+        ])->filter(fn ($item) => $item['question'] !== '' || $item['answer'] !== '')->values()->all();
+    $items = $cmsItems ?: __('site.faq.items');
 @endphp
 
 <section id="faq" class="py-16 lg:py-[88px]">
@@ -38,10 +39,12 @@
                     {{ $faqIntro }}
                 </p>
 
+                @if (in_array('contact', $visibleSections, true))
                 <a href="#contact"
                     class="text-[13px] font-semibold ltr:leading-[1.55] rtl:leading-[1.65] text-school-600 hover:underline">
                     {{ __('site.faq.contact_link') }}
                 </a>
+                @endif
             </div>
 
             <!-- Questions and answers -->

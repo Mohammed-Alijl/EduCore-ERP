@@ -14,6 +14,7 @@ return [
         'sign_in_student' => 'Student',
         'sign_in_guardian' => 'Guardian',
         'language' => 'Language',
+        'toggle_menu' => 'Toggle menu',
     ],
     'hero' => [
         'label' => 'A CLEARER WAY TO RUN YOUR SCHOOL',

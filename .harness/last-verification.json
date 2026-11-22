@@ -1,0 +1,33 @@
+{
+  "checkedAt": "2026-11-22T15:37:09.561057+00:00",
+  "results": [
+    {
+      "name": "test",
+      "status": "passed",
+      "command": "php artisan test",
+      "exitCode": 0
+    },
+    {
+      "name": "lint",
+      "status": "passed",
+      "command": "vendor/bin/pint --dirty --test",
+      "exitCode": 0
+    },
+    {
+      "name": "typecheck",
+      "status": "unavailable",
+      "command": null
+    },
+    {
+      "name": "build",
+      "status": "passed",
+      "command": "npm run build",
+      "exitCode": 0
+    },
+    {
+      "name": "smoke",
+      "status": "unavailable",
+      "command": null
+    }
+  ]
+}

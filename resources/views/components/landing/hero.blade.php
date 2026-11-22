@@ -1,5 +1,5 @@
 {{-- CMS_SECTION: hero | Editable: title, subtitle, background, cta_buttons --}}
-@props(['cms' => null])
+@props(['cms' => null, 'visibleSections' => \App\Services\CMS\CmsService::LANDING_SECTIONS])
 
 @php
     // Use CMS data if available, otherwise fall back to translations
@@ -69,6 +69,7 @@
                 </p>
 
                 <!-- Hero actions -->
+                @if (in_array('contact', $visibleSections, true))
                 <div class="flex flex-wrap items-center gap-3 pt-2">
                     <a href="#contact"
                         class="inline-flex items-center gap-4.5 h-13 px-[22px] bg-school-600 hover:bg-school-700 text-school-50 text-sm font-semibold rounded transition-colors duration-300">
@@ -89,6 +90,7 @@
                         </svg>
                     </a>
                 </div>
+                @endif
 
                 <p class="text-[12px] leading-relaxed text-school-500">
                     {{ __('site.hero.note') }}

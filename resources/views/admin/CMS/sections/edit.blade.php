@@ -19,7 +19,9 @@
 
 @section('content')
     @php
-        $items = $section->content['items'] ?? [];
+        $storedItems = data_get($section->content, 'items');
+        $items = collect(is_array($storedItems) ? $storedItems : [])
+            ->filter(fn ($item, $index) => is_array($item) && (is_int($index) || ctype_digit((string) $index)))->all();
         $itemFields = match ($section->section_key) {
             'features' => ['title_en', 'title_ar', 'desc_en', 'desc_ar', 'chain_en', 'chain_ar', 'icon'],
             'faq' => ['question_en', 'question_ar', 'answer_en', 'answer_ar'],

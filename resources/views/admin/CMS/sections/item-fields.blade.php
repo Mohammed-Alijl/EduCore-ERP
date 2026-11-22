@@ -9,7 +9,7 @@
                 <label for="item-{{ $index }}-{{ $field }}" class="form-label">{{ __('admin.CMS.cms.fields.'.($field === 'icon' ? 'workflow_icon' : $field)) }}</label>
                 <textarea id="item-{{ $index }}-{{ $field }}" name="content[items][{{ $index }}][{{ $field }}]" class="form-control"
                     rows="{{ str_starts_with($field, 'desc_') || str_starts_with($field, 'answer_') ? 2 : 1 }}"
-                    dir="{{ str_ends_with($field, '_ar') ? 'rtl' : 'ltr' }}">{{ $item[$field] ?? '' }}</textarea>
+                    dir="{{ str_ends_with($field, '_ar') ? 'rtl' : 'ltr' }}">{{ is_string($item[$field] ?? null) ? $item[$field] : '' }}</textarea>
             </div>
         @endforeach
     </div>

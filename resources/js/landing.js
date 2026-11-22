@@ -13,12 +13,14 @@ document.addEventListener('alpine:init', () => {
         handleScroll() {
             const currentScrollY = window.scrollY;
             this.scrolled = currentScrollY > 50;
-            this.hidden = currentScrollY > this.lastScrollY && currentScrollY > 150;
+            this.hidden = !this.mobileMenuOpen && !this.$el.contains(document.activeElement)
+                && currentScrollY > this.lastScrollY && currentScrollY > 150;
             this.lastScrollY = currentScrollY;
         },
 
         toggleMobileMenu() {
             this.mobileMenuOpen = !this.mobileMenuOpen;
+            this.hidden = false;
         },
 
         closeMobileMenu() {

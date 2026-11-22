@@ -68,7 +68,14 @@ class CmsService
         }
 
         if (isset($data['content'])) {
-            $updateData['content'] = $data['content'];
+            $content = is_array($section->content) ? $section->content : [];
+            $updateData['content'] = array_replace($content, $data['content']);
+            if (is_array($data['content']['items'] ?? null)) {
+                foreach ($data['content']['items'] as $index => $item) {
+                    $existing = data_get($content, 'items.'.$index, []);
+                    $updateData['content']['items'][$index] = array_replace(is_array($existing) ? $existing : [], $item);
+                }
+            }
         }
 
         if (isset($data['settings'])) {

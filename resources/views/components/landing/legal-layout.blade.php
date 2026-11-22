@@ -1,5 +1,5 @@
 {{-- CMS_SECTION: legal_page | Editable: title, subtitle, content --}}
-@props(['title', 'subtitle', 'lastUpdated', 'page' => null])
+@props(['title', 'subtitle', 'lastUpdated', 'page' => null, 'visibleSections' => \App\Services\CMS\CmsService::LANDING_SECTIONS])
 
 @php
     // Use CMS data if page is provided
@@ -119,5 +119,5 @@
     </section>
 
     <!-- Footer -->
-    <x-landing.footer />
+    <x-landing.footer :visible-sections="$visibleSections" />
 </x-landing.layout>

@@ -1,5 +1,13 @@
 {{-- CMS_SECTION: navigation | Editable: logo, links, buttons --}}
+@props(['visibleSections' => \App\Services\CMS\CmsService::LANDING_SECTIONS])
+
+@php
+    $sectionLinks = array_intersect_key(['features' => 'platform', 'programs' => 'portals', 'faq' => 'faqs', 'contact' => 'contact'], array_flip($visibleSections));
+@endphp
+
 <nav x-data="navbar"
+    @focusin="hidden = false"
+    @keydown.escape.window="if (mobileMenuOpen) { closeMobileMenu(); $refs.menuButton.focus(); }"
     :class="{
         '-translate-y-full': hidden,
         'bg-school-50/95 backdrop-blur-md border-school-200 shadow-sm': scrolled,
@@ -30,18 +38,11 @@
 
             <!-- Desktop links -->
             <div class="hidden lg:flex items-center gap-7 text-[13px] text-school-900">
-                <a href="#features" class="hover:text-school-600 transition-colors duration-300">
-                    {{ __('site.nav.platform') }}
-                </a>
-                <a href="#programs" class="hover:text-school-600 transition-colors duration-300">
-                    {{ __('site.nav.portals') }}
-                </a>
-                <a href="#faq" class="hover:text-school-600 transition-colors duration-300">
-                    {{ __('site.nav.faqs') }}
-                </a>
-                <a href="#contact" class="hover:text-school-600 transition-colors duration-300">
-                    {{ __('site.nav.contact') }}
-                </a>
+                @foreach ($sectionLinks as $key => $label)
+                    <a href="#{{ $key }}" class="hover:text-school-600 transition-colors duration-300">
+                        {{ __('site.nav.'.$label) }}
+                    </a>
+                @endforeach
             </div>
 
             <!-- Language switch & demo CTA -->
@@ -56,6 +57,7 @@
                         @endunless
                     @endforeach
                 </div>
+                @if (in_array('contact', $visibleSections, true))
                 <a href="#contact"
                     class="flex items-center gap-4 h-13 px-6 bg-school-600 hover:bg-school-700 text-school-50 text-sm font-semibold rounded transition-colors duration-300">
                     {{ __('site.nav.request_demo') }}
@@ -65,17 +67,18 @@
                         </path>
                     </svg>
                 </a>
+                @endif
             </div>
 
             <!-- Mobile menu button -->
-            <button @click="toggleMobileMenu" class="lg:hidden p-2 text-school-900 rounded-lg transition-colors duration-300"
-                aria-label="Toggle menu">
-                <svg x-show="!mobileMenuOpen" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <button type="button" x-ref="menuButton" @click="toggleMobileMenu" class="lg:hidden p-2 text-school-900 rounded-lg transition-colors duration-300"
+                aria-label="{{ __('site.nav.toggle_menu') }}" aria-controls="landing-mobile-menu" aria-expanded="false" :aria-expanded="mobileMenuOpen">
+                <svg x-show="!mobileMenuOpen" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16">
                     </path>
                 </svg>
                 <svg x-show="mobileMenuOpen" x-cloak class="w-6 h-6" fill="none" stroke="currentColor"
-                    viewBox="0 0 24 24">
+                    viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12">
                     </path>
                 </svg>
@@ -85,6 +88,7 @@
 
     <!-- Portal access strip -->
     <div :class="{ 'h-0 overflow-hidden opacity-0': scrolled }"
+        :inert="scrolled" :aria-hidden="scrolled"
         class="hidden lg:block overflow-hidden transition-all duration-500">
         <div class="bg-sage border-t border-school-200/80">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -130,28 +134,18 @@
     </div>
 
     <!-- Mobile menu -->
-    <div x-show="mobileMenuOpen" x-cloak x-transition:enter="transition ease-out duration-300"
+    <div id="landing-mobile-menu" x-show="mobileMenuOpen" :inert="!mobileMenuOpen" x-cloak x-transition:enter="transition ease-out duration-300"
         x-transition:enter-start="opacity-0 -translate-y-4" x-transition:enter-end="opacity-100 translate-y-0"
         x-transition:leave="transition ease-in duration-200" x-transition:leave-start="opacity-100 translate-y-0"
         x-transition:leave-end="opacity-0 -translate-y-4" @click.outside="closeMobileMenu"
-        class="lg:hidden bg-school-50/95 backdrop-blur-md border-t border-school-200">
+        class="lg:hidden max-h-[calc(100dvh-80px)] overflow-y-auto overscroll-contain bg-school-50/95 backdrop-blur-md border-t border-school-200">
         <div class="px-4 py-6 space-y-4 text-school-900">
-            <a href="#features" @click="closeMobileMenu"
-                class="block px-4 py-3 text-[13px] hover:text-school-600 hover:bg-school-100 rounded-lg transition-colors">
-                {{ __('site.nav.platform') }}
-            </a>
-            <a href="#programs" @click="closeMobileMenu"
-                class="block px-4 py-3 text-[13px] hover:text-school-600 hover:bg-school-100 rounded-lg transition-colors">
-                {{ __('site.nav.portals') }}
-            </a>
-            <a href="#faq" @click="closeMobileMenu"
-                class="block px-4 py-3 text-[13px] hover:text-school-600 hover:bg-school-100 rounded-lg transition-colors">
-                {{ __('site.nav.faqs') }}
-            </a>
-            <a href="#contact" @click="closeMobileMenu"
-                class="block px-4 py-3 text-[13px] hover:text-school-600 hover:bg-school-100 rounded-lg transition-colors">
-                {{ __('site.nav.contact') }}
-            </a>
+            @foreach ($sectionLinks as $key => $label)
+                <a href="#{{ $key }}" @click="closeMobileMenu"
+                    class="block px-4 py-3 text-[13px] hover:text-school-600 hover:bg-school-100 rounded-lg transition-colors">
+                    {{ __('site.nav.'.$label) }}
+                </a>
+            @endforeach
 
             <hr class="border-school-200">
 
@@ -188,6 +182,7 @@
 
             <hr class="border-school-200">
 
+            @if (in_array('contact', $visibleSections, true))
             <a href="#contact" @click="closeMobileMenu"
                 class="flex items-center justify-center gap-4 h-12 bg-school-600 text-school-50 text-sm font-semibold rounded transition-colors hover:bg-school-700">
                 {{ __('site.nav.request_demo') }}
@@ -197,6 +192,7 @@
                     </path>
                 </svg>
             </a>
+            @endif
         </div>
     </div>
 </nav>

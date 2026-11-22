@@ -1,4 +1,4 @@
-<x-landing.legal-layout :title="__('site.legal.privacy.title')" :subtitle="__('site.legal.privacy.subtitle')" :last-updated="__('site.legal.privacy.last_updated')" :page="$page ?? null">
+<x-landing.legal-layout :title="__('site.legal.privacy.title')" :subtitle="__('site.legal.privacy.subtitle')" :last-updated="__('site.legal.privacy.last_updated')" :page="$page ?? null" :visible-sections="$sectionOrder ?? \App\Services\CMS\CmsService::LANDING_SECTIONS">
 
     <!-- Introduction -->
     <div class="mb-12">
@@ -174,6 +174,7 @@
                 </svg>
                 {{ __('site.legal.contact_us') }}
             </a>
+            @if (in_array('contact', $sectionOrder ?? \App\Services\CMS\CmsService::LANDING_SECTIONS, true))
             <a href="{{ route('landing-page') }}#contact"
                 class="inline-flex items-center gap-2 px-6 py-3 bg-white dark:bg-gray-700 text-school-600 dark:text-school-400 rounded-xl font-semibold border-2 border-school-200 dark:border-school-600 hover:border-school-300 dark:hover:border-school-500 transition-all duration-300 hover:-translate-y-0.5">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -183,6 +184,7 @@
                 </svg>
                 {{ __('site.legal.visit_contact_page') }}
             </a>
+            @endif
         </div>
     </div>
 

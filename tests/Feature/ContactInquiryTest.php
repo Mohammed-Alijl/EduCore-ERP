@@ -2,6 +2,8 @@
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\ViewErrorBag;
+use Mcamara\LaravelLocalization\Middleware\LaravelLocalizationRedirectFilter;
+use Mcamara\LaravelLocalization\Middleware\LocaleSessionRedirect;
 
 uses(RefreshDatabase::class);
 
@@ -85,3 +87,16 @@ it('renders localized contact fields and escapes CMS overrides', function (strin
         ->toContain('&lt;script&gt;alert(1)&lt;/script&gt;')
         ->not->toContain('<script>alert(1)</script>');
 })->with(['en', 'ar']);
+
+it('renders validation feedback after a browser posts an array into a text field', function (string $field) {
+    $this->withoutMiddleware([LocaleSessionRedirect::class, LaravelLocalizationRedirectFilter::class]);
+    $payload = [
+        'inquiry_type' => 'demo', 'name' => 'Sara', 'email' => 'sara@school.example',
+        'school_name' => 'Madar', 'role' => 'principal', 'message' => 'Show us the platform',
+    ];
+    $payload[$field] = ['bad'];
+    $this->from(route('landing-page'))->post(route('contact-inquiries.store'), $payload)
+        ->assertRedirect()->assertSessionHasErrors($field);
+    $this->get(route('landing-page'))->assertOk()->assertSee('role="alert"', false);
+    $this->assertDatabaseCount('contact_inquiries', 0);
+})->with(['name', 'email', 'school_name', 'message']);

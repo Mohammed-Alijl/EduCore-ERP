@@ -1,11 +1,14 @@
 <?php
 
 use App\Http\Controllers\Site\LandingController;
+use App\Http\Controllers\Site\LegalController;
+use App\Http\Requests\Admin\Cms\UpdateCmsSectionRequest;
 use App\Models\Cms\CmsPage;
 use App\Models\Users\Admin;
 use App\Services\CMS\CmsService;
 use Database\Seeders\CmsSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\ViewErrorBag;
 use Spatie\Permission\Models\Permission;
 use Spatie\Permission\Models\Role;
@@ -28,6 +31,87 @@ it('renders all eight redesigned sections without a CMS page', function (string 
     expect($html)->not->toContain('id="stats"', 'id="testimonials"', 'id="newsletter"');
     expect($view->getData())->not->toHaveKeys(['stats', 'grades']);
 })->with(['en', 'ar']);
+
+it('omits links to CMS hidden sections on landing and legal pages', function (string $locale, string $key) {
+    app()->setLocale($locale);
+    $this->seed(CmsSeeder::class);
+    $service = app(CmsService::class);
+    $service->updateSection($service->getSection($key), ['is_visible' => false]);
+    view()->share('errors', new ViewErrorBag);
+    $html = app(LandingController::class)->index()->render();
+    expect($html)->not->toContain('id="'.$key.'"')->not->toContain('href="#'.$key.'"')
+        ->toContain('href="'.route('guardian.login').'"');
+    foreach (['privacy', 'terms', 'cookie'] as $method) {
+        expect(app(LegalController::class)->{$method}()->render())
+            ->not->toContain('href="#'.$key.'"')->not->toContain('href="'.route('landing-page').'#'.$key.'"')
+            ->toContain('href="'.route('guardian.login').'"');
+    }
+})->with(['en', 'ar'])->with(['features', 'programs', 'faq', 'contact', 'operations', 'about']);
+
+it('preserves unedited CMS content and retained item extras while removing deleted rows', function () {
+    $this->seed(CmsSeeder::class);
+    $section = app(CmsService::class)->getSection('features');
+    $section->update(['content' => [
+        'custom' => ['keep' => true], 'items' => [
+            0 => ['title_en' => 'First', 'custom' => ['id' => 10]],
+            1 => ['title_en' => 'Remove this', 'custom' => ['id' => 11]],
+            2 => ['title_en' => 'Last', 'custom' => ['id' => 12]],
+        ],
+    ]]);
+    app(CmsService::class)->updateSection($section, ['content' => ['items' => [
+        0 => ['title_en' => 'Edited first'], 2 => ['title_en' => 'Edited last'],
+    ]]]);
+    expect($section->fresh()->content)->toBe([
+        'custom' => ['keep' => true], 'items' => [
+            0 => ['title_en' => 'Edited first', 'custom' => ['id' => 10]],
+            2 => ['title_en' => 'Edited last', 'custom' => ['id' => 12]],
+        ],
+    ]);
+    app(CmsService::class)->updateSection($section, ['content' => ['items' => null]]);
+    expect($section->fresh()->content)->toBe(['custom' => ['keep' => true], 'items' => null]);
+});
+
+it('rejects nonstring editable CMS item values', function (string $field) {
+    $validator = Validator::make(['content' => ['items' => [[$field => ['bad']]]]], (new UpdateCmsSectionRequest)->rules());
+    expect($validator->fails())->toBeTrue();
+    expect($validator->errors()->has('content.items.0.'.$field))->toBeTrue();
+})->with(['icon', 'title_en', 'desc_ar', 'chain_ar', 'question_en', 'answer_ar']);
+
+it('renders stored malformed CMS text safely and ignores blank rows', function (string $component) {
+    $content = ['items' => [
+        ['icon' => ['layers'], 'title_en' => ['bad'], 'question_en' => ['bad']],
+        ['title_en' => '   ', 'desc_en' => null, 'question_en' => '', 'answer_en' => null],
+    ]];
+    $html = view('components.landing.'.$component, ['cms' => (object) ['title' => null, 'subtitle' => null, 'content' => $content]])->render();
+    expect($html)->toContain($component === 'features' ? __('site.features.step_1_title') : __('site.faq.items.0.question'));
+})->with(['features', 'faq']);
+
+it('keeps the CMS editor renderable with malformed stored items', function (mixed $items) {
+    $this->seed(CmsSeeder::class);
+    $admin = Admin::forceCreate(['name' => 'CMS editor', 'email' => 'editor@school.example', 'password' => 'password', 'email_verified_at' => now(), 'status' => 1, 'roles_name' => ['CMS editor']]);
+    $admin->assignRole(Role::create(['name' => 'CMS editor', 'guard_name' => 'admin']));
+    $this->actingAs($admin, 'admin');
+    $section = app(CmsService::class)->getSection('features');
+    $section->update(['content' => ['items' => $items]]);
+    expect(view('admin.CMS.sections.edit', ['section' => $section])->render())
+        ->toContain('id="section-form"');
+})->with([
+    'invalid container' => ['bad'],
+    'invalid row and leaf' => [[null, ['icon' => ['layers'], 'title_en' => ['bad']]]],
+]);
+
+it('uses English CMS text when a localized item value is empty', function (string $component) {
+    app()->setLocale('ar');
+    $html = view('components.landing.'.$component, ['cms' => (object) [
+        'title' => null, 'subtitle' => null, 'content' => ['items' => [[
+            'title_en' => 'Kept English title', 'title_ar' => '', 'desc_en' => 'Kept English description', 'desc_ar' => null,
+            'chain_en' => 'Kept English chain', 'chain_ar' => '',
+            'question_en' => 'Kept English question', 'question_ar' => '', 'answer_en' => 'Kept English answer', 'answer_ar' => '',
+        ]]],
+    ]])->render();
+    expect($html)->toContain($component === 'features' ? 'Kept English chain' : 'Kept English question')
+        ->toContain($component === 'features' ? 'Kept English description' : 'Kept English answer');
+})->with(['features', 'faq']);
 
 it('lets an authorized CMS editor save workflow content using the CMS endpoint', function () {
     $this->seed(CmsSeeder::class);

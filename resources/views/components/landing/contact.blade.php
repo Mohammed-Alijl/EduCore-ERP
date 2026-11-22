@@ -82,7 +82,7 @@
                                 </select>
                             @else
                                 <input id="contact-{{ $name }}" name="{{ $name }}" type="{{ $field['type'] }}"
-                                    autocomplete="{{ $field['autocomplete'] }}" value="{{ old($name) }}" required maxlength="255"
+                                    autocomplete="{{ $field['autocomplete'] }}" value="{{ is_string(old($name)) ? old($name) : '' }}" required maxlength="255"
                                     placeholder="{{ __('site.contact.demo.'.$field['placeholder']) }}" class="{{ $inputClasses }}"
                                     aria-invalid="{{ $errors->has($name) ? 'true' : 'false' }}" aria-describedby="contact-{{ $name }}-error">
                             @endif
@@ -94,7 +94,7 @@
                     <label for="contact-message" class="text-[12px] font-medium">{{ __('site.contact.demo.message') }}</label>
                     <textarea id="contact-message" name="message" maxlength="5000" rows="3"
                         class="w-full min-h-[94px] bg-white border border-school-200 rounded p-[13px] text-[12px] placeholder:text-school-500 focus:border-school-600 focus:ring-2 focus:ring-school-600/20 outline-none"
-                        placeholder="{{ __('site.contact.demo.message_placeholder') }}">{{ old('message') }}</textarea>
+                        placeholder="{{ __('site.contact.demo.message_placeholder') }}">{{ is_string(old('message')) ? old('message') : '' }}</textarea>
                 </div>
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <a href="{{ route('privacy-policy') }}" class="sm:max-w-[220px] text-[10px] ltr:leading-[1.55] rtl:leading-[1.65] text-school-500 hover:underline">

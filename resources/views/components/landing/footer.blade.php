@@ -1,5 +1,5 @@
 {{-- CMS_SECTION: footer | Editable: title, subtitle --}}
-@props(['cms' => null])
+@props(['cms' => null, 'visibleSections' => \App\Services\CMS\CmsService::LANDING_SECTIONS])
 
 @php
     $brand = $cms?->title ?: setting('school_name');
@@ -10,6 +10,9 @@
         'sign_in' => ['admin' => route('admin.login'), 'staff' => route('admin.login'), 'student' => route('login'), 'guardian' => route('guardian.login')],
         'talk' => ['demo' => $landingUrl.'#contact', 'contact' => $landingUrl.'#contact', 'faq' => $landingUrl.'#faq'],
     ];
+    $groups = array_filter(array_map(fn ($links) => array_filter($links,
+        fn ($url) => ! str_contains($url, '#') || in_array(explode('#', $url, 2)[1], $visibleSections, true)
+    ), $groups));
     $groups = app()->getLocale() === 'ar' ? array_reverse($groups, true) : $groups;
     $year = date('Y');
     $year = app()->getLocale() === 'ar' ? strtr($year, ['0' => '٠', '1' => '١', '2' => '٢', '3' => '٣', '4' => '٤', '5' => '٥', '6' => '٦', '7' => '٧', '8' => '٨', '9' => '٩']) : $year;
