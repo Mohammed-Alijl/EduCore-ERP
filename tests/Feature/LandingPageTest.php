@@ -38,3 +38,17 @@ it('renders the connected school day section', function () {
         ->toContain(__('site.features.label'))
         ->toContain(__('site.features.step_1_title'));
 });
+
+it('links footer visitors to working portals and policies', function (string $locale) {
+    app()->setLocale($locale);
+    $html = view('components.landing.footer')->render();
+
+    expect($html)->toContain('href="#operations"')
+        ->toContain('href="'.route('admin.login').'"')
+        ->toContain('href="'.route('guardian.login').'"')
+        ->toContain('href="'.route('login').'"')
+        ->toContain('href="'.route('privacy-policy').'"')
+        ->toContain('href="'.route('terms-of-service').'"')
+        ->toContain('href="'.route('cookie-policy').'"')
+        ->not->toContain('#testimonials');
+})->with(['en', 'ar']);
