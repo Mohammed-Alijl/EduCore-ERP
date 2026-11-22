@@ -199,6 +199,28 @@ return [
         'students_studying' => 'Students studying',
         'school_activities' => 'School activities',
         'school_rating' => 'School Rating',
+        'control' => [
+            'label' => 'BUILT FOR ACCOUNTABLE OPERATIONS',
+            'title' => "Know who has access.\nSee what changes.",
+            'intro' => 'Confidence starts with visibility. A complete activity log records every action, alongside role-based access and organized staff records.',
+            'safeguards' => [
+                ['title' => 'Permissions that match responsibilities', 'desc' => 'Define access by role so each person works within their assigned permissions.'],
+                ['title' => 'An organized team, with clear records', 'desc' => 'Manage employees, departments, designations, staff attendance and employee documents.'],
+                ['title' => 'Policies that reflect your school', 'desc' => 'Edit your privacy, terms and cookie pages to suit your school.'],
+            ],
+            'preview' => [
+                'header' => 'Activity history',
+                'filter_role' => 'All roles',
+                'filter_date' => '18 Oct 2026',
+                'records' => [
+                    ['action' => 'Attendance register updated', 'actor' => 'Sara Ali · Teacher', 'time' => '08:42'],
+                    ['action' => 'Invoice INV-026 created', 'actor' => 'Omar Hassan · Finance', 'time' => '09:15'],
+                    ['action' => 'Employee document saved', 'actor' => 'Layla Omar · Administrator', 'time' => '09:31'],
+                    ['action' => 'Role permissions edited', 'actor' => 'Ahmed Ali · Administrator', 'time' => '10:06'],
+                ],
+                'caption' => 'Illustrative history with sample actions and names.',
+            ],
+        ],
     ],
     'programs' => [
         'label' => 'THE RIGHT VIEW FOR EVERY ROLE',
