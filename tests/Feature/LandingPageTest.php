@@ -1,6 +1,8 @@
 <?php
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Mcamara\LaravelLocalization\Middleware\LaravelLocalizationRedirectFilter;
+use Mcamara\LaravelLocalization\Middleware\LocaleSessionRedirect;
 
 uses(RefreshDatabase::class);
 
@@ -52,3 +54,25 @@ it('links footer visitors to working portals and policies', function (string $lo
         ->toContain('href="'.route('cookie-policy').'"')
         ->not->toContain('#testimonials');
 })->with(['en', 'ar']);
+
+it('gives every role card a working sign-in link', function (string $locale) {
+    app()->setLocale($locale);
+    $document = new DOMDocument;
+    @$document->loadHTML('<?xml encoding="UTF-8">'.view('components.landing.programs')->render());
+    $links = (new DOMXPath($document))->query('//article//a');
+
+    expect($links)->toHaveCount(4);
+    foreach (['admin.login', 'admin.login', 'login', 'guardian.login'] as $index => $route) {
+        expect($links->item($index)->getAttribute('href'))->toBe(route($route));
+    }
+})->with(['en', 'ar']);
+
+it('takes legal-page footer visitors back to the landing sections', function () {
+    $this->withoutMiddleware([
+        LocaleSessionRedirect::class,
+        LaravelLocalizationRedirectFilter::class,
+    ])->get(route('privacy-policy'))
+        ->assertOk()
+        ->assertSee('href="'.route('landing-page').'#contact"', false)
+        ->assertSee('href="'.route('landing-page').'#operations"', false);
+});

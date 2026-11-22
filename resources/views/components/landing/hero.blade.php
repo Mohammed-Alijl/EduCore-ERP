@@ -71,7 +71,7 @@
                 <!-- Hero actions -->
                 <div class="flex flex-wrap items-center gap-3 pt-2">
                     <a href="#contact"
-                        class="order-1 rtl:order-2 inline-flex items-center gap-4.5 h-13 px-[22px] bg-school-600 hover:bg-school-700 text-school-50 text-sm font-semibold rounded transition-colors duration-300">
+                        class="inline-flex items-center gap-4.5 h-13 px-[22px] bg-school-600 hover:bg-school-700 text-school-50 text-sm font-semibold rounded transition-colors duration-300">
                         {{ __('site.hero.cta_demo') }}
                         <svg class="size-4 rtl:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"
                             aria-hidden="true">
@@ -80,7 +80,7 @@
                         </svg>
                     </a>
                     <a href="#contact"
-                        class="order-2 rtl:order-1 inline-flex items-center gap-4.5 h-13 px-[22px] border border-school-200 hover:bg-school-100 text-school-900 text-sm font-semibold rounded transition-colors duration-300">
+                        class="inline-flex items-center gap-4.5 h-13 px-[22px] border border-school-200 hover:bg-school-100 text-school-900 text-sm font-semibold rounded transition-colors duration-300">
                         {{ __('site.hero.cta_team') }}
                         <svg class="size-4 rtl:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"
                             aria-hidden="true">

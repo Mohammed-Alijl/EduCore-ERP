@@ -1,6 +1,8 @@
 @import "tailwindcss";
 
 @theme {
+    /* 1280px of desktop content plus the shared 32px side padding. */
+    --container-7xl: 84rem;
     --animate-fade-up: fade-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     --animate-float: float 6s ease-in-out infinite;
     --animate-float-slow: float 8s ease-in-out infinite;

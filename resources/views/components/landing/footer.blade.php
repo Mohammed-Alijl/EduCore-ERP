@@ -4,10 +4,11 @@
 @php
     $brand = $cms?->title ?: setting('school_name');
     $description = $cms?->subtitle ?: __('site.footer.madar.description');
+    $landingUrl = request()->routeIs('privacy-policy', 'terms-of-service', 'cookie-policy') ? route('landing-page') : '';
     $groups = [
-        'explore' => ['academic' => '#operations', 'exams' => '#operations', 'finance' => '#operations', 'people' => '#about'],
+        'explore' => ['academic' => $landingUrl.'#operations', 'exams' => $landingUrl.'#operations', 'finance' => $landingUrl.'#operations', 'people' => $landingUrl.'#about'],
         'sign_in' => ['admin' => route('admin.login'), 'staff' => route('admin.login'), 'student' => route('login'), 'guardian' => route('guardian.login')],
-        'talk' => ['demo' => '#contact', 'contact' => '#contact', 'faq' => '#faq'],
+        'talk' => ['demo' => $landingUrl.'#contact', 'contact' => $landingUrl.'#contact', 'faq' => $landingUrl.'#faq'],
     ];
     $groups = app()->getLocale() === 'ar' ? array_reverse($groups, true) : $groups;
     $year = date('Y');

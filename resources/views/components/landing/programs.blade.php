@@ -11,6 +11,7 @@
         __('site.programs.role_3'),
         __('site.programs.role_4'),
     ];
+    $roleRoutes = ['admin.login', 'admin.login', 'login', 'guardian.login'];
 
     $roleIconMarkup = [
         'dashboard' => '<rect width="7" height="9" x="3" y="3" rx="1"></rect><rect width="7" height="4" x="14" y="3" rx="1"></rect><rect width="7" height="9" x="14" y="10" rx="1"></rect><rect width="7" height="4" x="3" y="15" rx="1"></rect>',
@@ -58,7 +59,7 @@
                             <p class="text-[12px] font-medium text-school-600">{{ $role['subtitle'] }}</p>
                             <p class="text-[14px] leading-[1.55] text-school-500">{{ $role['description'] }}</p>
                         </div>
-                        <p class="text-[13px] font-semibold leading-[1.55] text-school-600">{{ $role['link'] }}</p>
+                        <a href="{{ route($roleRoutes[$loop->index]) }}" class="text-[13px] font-semibold leading-[1.55] text-school-600 hover:underline">{{ $role['link'] }}</a>
                     </article>
                 @endforeach
             </div>
