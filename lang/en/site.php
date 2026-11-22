@@ -313,6 +313,18 @@ return [
         'subheading' => 'Questions',
         'description' => 'Find answers to common questions about our school, admissions, and programs.',
         'still_questions' => 'Still have questions?',
+        'label' => 'A FEW USEFUL ANSWERS',
+        'lead' => "Let’s make\nthings clear.",
+        'intro' => 'A better decision starts with a clearer picture. Here are the details your team may be looking for.',
+        'contact_link' => 'Have another question? Contact us →',
+        'items' => [
+            ['question' => 'What does Madar bring together?', 'answer' => 'Academic setup, enrollment, timetables, attendance, exams, fees and employee records, with dedicated portals for administrators, staff, students and guardians.'],
+            ['question' => 'Can attendance reports be printed or exported?', 'answer' => 'Yes. Record daily classroom and section attendance, then prepare printable and exportable reports.'],
+            ['question' => 'How do online exams work?', 'answer' => 'Build exams with multiple-choice question banks, enable online attempts and use automatic grading with individual student result reports.'],
+            ['question' => 'Does it support online payments and different currencies?', 'answer' => 'Yes. Configurable payment gateways and multi-currency support sit alongside invoices, discounts, student accounts, receipts and vouchers. Discuss your school’s payment setup with the team.'],
+            ['question' => 'How do people get access?', 'answer' => 'Each person signs in to their portal with a school account. Role permissions control what they can view or do, and the activity log records every action. There is no public account signup.'],
+            ['question' => 'What can we explore in a demo?', 'answer' => 'Choose the workflows that matter to your team: setting up a school year, managing attendance and exams, or following fees through to receipts. Use the form below to request a walkthrough or ask a question.'],
+        ],
     ],
     'newsletter' => [
         'title' => 'Stay Updated with School News',
