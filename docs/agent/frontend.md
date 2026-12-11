@@ -2,6 +2,8 @@
 
 ## Two established UI systems
 
+For the admin styling redesign, the binding scope and sequential verification workflow are in [the redesign plan](../../redesing-admin-plan.md) and [the design specification](../../desing.md). Implementation is restricted to presentation changes inside admin Blade files; scripts and executable Blade remain protected even inside those files. See the admin redesign section of `AGENTS.md`. This task-specific boundary overrides suggestions below to modify external assets, translations or other application layers as part of the redesign.
+
 ### Administration
 
 `resources/views/admin` is the mature management interface. It is organized by business domain and feature, with a page-level `index.blade.php`, focused add/edit/show modal views, partial action columns, and shared layout scripts such as DataTable, delete, and restore behavior.

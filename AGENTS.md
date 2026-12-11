@@ -54,6 +54,14 @@ The documents in `docs/agent/` are the project-specific source of truth. Update 
 
 ## UI rules
 
+### Admin redesign: binding scope for future sessions
+
+- Before admin redesign work, read [redesing-admin-plan.md](redesing-admin-plan.md) and [desing.md](desing.md). Follow their sequential page queue and acceptance gates.
+- This redesign authorizes presentation edits only in `resources/views/admin/**/*.blade.php`. Do not modify backend PHP, routes, translations, tests, external CSS/JS, public assets, dependencies, Vite configuration or other portals. Do not regenerate assets. Documentation/rule changes in this planning task do not authorize future documentation edits during implementation.
+- A Blade extension is not permission to change behavior: preserve executable PHP/Blade, authorization, translations/content, routes, forms, data attributes, IDs, JavaScript/Alpine bindings, scripts and plugin configuration. Search CSS-class consumers before changing classes; retain behavioral hooks. Do not hide or remove real content to simplify the design.
+- Work on one page with its dependent modal/presentation partials at a time. Shared shell/style changes require regression checks across previously migrated pages. Preserve EN/AR, RTL/LTR, existing dark mode and accessibility.
+- If a visual change needs files or behavior outside this scope, defer that part and report the exact constraint. Only an explicit user instruction can widen this redesign scope. These restrictions apply to the admin redesign, not unrelated future tasks.
+
 - The admin interface is established Blade plus Bootstrap-style templates, reusable partials, modal views, server-side DataTables, and `@push('scripts')`. Match that structure and existing route/name casing.
 - The landing/auth component layer uses Blade components, Alpine, and Tailwind v4. Reuse an existing component before adding another. Do not migrate an admin screen to a new frontend stack as part of a feature.
 - Vite inputs are explicit in `vite.config.js`: `app.css`, `landing.css`, `guardian.css`, and `app.js`. Add an entry only when truly necessary; use the matching layout’s existing `@vite` call.
