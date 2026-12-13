@@ -57,6 +57,7 @@ class StudentService
             ->addColumn('actions', function ($row) {
                 return view('admin.Users.students.partials.index_actions', compact('row'))->render();
             })
+            ->removeColumn('gender', 'nationality', 'blood_type', 'religion')
             ->rawColumns(['status', 'actions'])
             ->make(true);
     }
@@ -311,7 +312,10 @@ class StudentService
 
     private function getStudentsQuery()
     {
-        return Student::with(['grade', 'classroom', 'section', 'guardian'])
+        return Student::with([
+            'grade', 'classroom', 'section', 'guardian',
+            'gender', 'nationality', 'bloodType', 'religion',
+        ])
             ->select('students.*');
     }
 }
