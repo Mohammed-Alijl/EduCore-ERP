@@ -8,9 +8,10 @@
 		<meta name="Author" content="Spruko Technologies Private Limited">
 		<meta name="Keywords" content="admin,admin dashboard,admin dashboard template,admin panel template,admin template,admin theme,bootstrap 4 admin template,bootstrap 4 dashboard,bootstrap admin,bootstrap admin dashboard,bootstrap admin panel,bootstrap admin template,bootstrap admin theme,bootstrap dashboard,bootstrap form template,bootstrap panel,bootstrap ui kit,dashboard bootstrap 4,dashboard design,dashboard html,dashboard template,dashboard ui kit,envato templates,flat ui,html,html and css templates,html dashboard template,html5,jquery html,premium,premium quality,sidebar bootstrap 4,template admin bootstrap 4"/>
 		@include('admin.layouts.head')
+		@include('admin.layouts.partials.shell-styles')
 	</head>
 
-	<body class="main-body app sidebar-mini">
+	<body class="main-body app sidebar-mini admin-ui-shell">
 		<!-- Loader -->
 		<div id="global-loader">
 			<img src="{{URL::asset('assets/admin/img/loader.svg')}}" class="loader-img" alt="Loader">
@@ -21,7 +22,7 @@
 		<div class="main-content app-content">
 			@include('admin.layouts.main-header')
 			<!-- container -->
-			<div class="container-fluid">
+			<div class="container-fluid admin-ui-workspace">
 				@yield('page-header')
 				@yield('content')
 				@include('admin.layouts.sidebar')
